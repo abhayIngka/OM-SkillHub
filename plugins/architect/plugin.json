@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "architect",
-  "description": "Architect skills (coming soon; manifest only).",
-  "version": "0.0.0",
+  "description": "System Architect agent and skill for architecture discovery, diagrams, data contracts, design review, and development handoff.",
+  "version": "1.0.0",
   "author": { "name": "abhayIngka" }
 }
