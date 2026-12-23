@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "po",
+  "description": "Product Owner agent and skill for planning through post-release review.",
+  "version": "1.1.0",
+  "author": { "name": "abhayIngka" }
+}
