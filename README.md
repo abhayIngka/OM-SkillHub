@@ -5,7 +5,7 @@ One GitHub Copilot marketplace for three roles.
 | Role | Plugin | Status |
 | --- | --- | --- |
 | Product Owner | [po](./plugins/po) | Available: agent, skill, templates, and workflow references |
-| Architect | [architect](./plugins/architect) | Coming soon: manifest only |
+| System Architect | [architect](./plugins/architect) | Available: agent, skill, templates, and workflow references |
 | Developer | [dev](./plugins/dev) | Coming soon: manifest only |
 
 ## Install Product Owner
@@ -19,13 +19,23 @@ copilot plugin list
 
 Try in Copilot: `Use product-owner to draft a PRD for a reading list.`
 
-## Publish Architect and Developer
+## Install System Architect
 
-Both plugins are already listed in [marketplace.json](./.github/plugin/marketplace.json).
-Add the first skill for each role at:
+If you haven't added the marketplace yet, run `copilot plugin marketplace add abhayIngka/OM-SkillHub`.
 
-- `plugins/architect/skills/architect/SKILL.md`
-- `plugins/dev/skills/developer/SKILL.md`
+```sh
+copilot plugin install architect@om-skillhub
+copilot plugin list
+```
+
+Select the [System Architect agent](./plugins/architect/com.github.copilot/agents/system-architect.agent.md)
+or use the [system-architect skill](./plugins/architect/skills/system-architect/SKILL.md) directly.
+Try in Copilot: `Use system-architect to review this PRD and identify the decisions blocking the design.`
+
+## Publish Developer
+
+The Developer plugin is already listed in [marketplace.json](./.github/plugin/marketplace.json).
+Add its first skill at `plugins/dev/skills/developer/SKILL.md`.
 
 For each release, keep the plugin name and source path unchanged. Update the
 description and version in both the plugin's `plugin.json` and its marketplace
