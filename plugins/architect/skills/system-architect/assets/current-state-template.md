@@ -1,41 +1,108 @@
-# Current state - {{journey and system}}
+# System Context Overview - {{system name}}
 
-- **Version:** {{map revision}}. **Status:** {{document status}}.
-- **Sources:** {{repository revision, relevant documents, environment and access limits}}.
+> *Instruction to be removed: Describe the system as it is observed today, following the Ingka System Context Overview. For a journey across several systems, use the same sections as a Solution Dependency Overview. Never draw proposed elements as current. Replace every placeholder with evidence, `Not applicable` with evidence, or `Unknown (Q-ID)`. Completion check: a reader can retrace the journey, compare each view with its evidence and distinguish confirmed greenfield absences from inaccessible sources.*
+
+| Field | Value |
+|---|---|
+| Status | {{Draft, Reviewed or Stale}} |
+| Version | {{document revision}} |
+| Owner | {{responsible role, or Unknown}} |
+| Reference | {{Jira key or source ID}} |
+| Sources | {{repository revision, documents, environment and access limits}} |
+| Context | {{greenfield, extension, replacement, migration, or Unknown (Q-ID)}} |
+| Assumptions | {{unverified dependency claims and Q-IDs}} |
+| Last updated | {{YYYY-MM-DD}} |
+| Next action | {{next hop or integration to confirm}} |
+
+## 1. Background
+
+- **Purpose:** {{why the system exists and its capability boundary}}.
 - **Scope:** {{trigger through outcome, requirement IDs and trace rows}}.
-- **Context:** {{greenfield, extension, replacement, migration or Unknown with Q-ID and basis}}.
 - **Environment:** {{confirmed repositories, versions, deployed scope and compatibility obligations}}.
 
-## As-is views
+## 2. System Name
 
-Link the project catalogue for C4 context and containers, deployment, integration flows, critical sequence and existing ER view. Include the schema and migration baseline when applicable. Do not draw proposed elements as current ones.
+> *Instruction to be removed: Use official names from the System Master Catalog (SMC). Record Unknown (Q-ID) instead of inventing a name.*
 
-| View ID and revision | Catalogue action and reason | Observed source and revision | Difference from approved future state | Gap |
+| SMC attribute | Value | Motivation / comment |
+|---|---|---|
+| System Master Name | {{official name}} | {{source}} |
+| Full Name | {{full name}} | {{source}} |
+| Nickname description | {{aliases used by teams}} | {{source}} |
+
+## 3. System Capabilities
+
+### 3.1 System Context Diagram
+
+> *Instruction to be removed: Use C4 System Context, or a System Landscape for several systems. Include a legend. Record views in the diagram catalogue; do not copy their source here.*
+
+| View | Diagram ID and revision | Observed source and environment | Difference from approved future state | Gap |
 |---|---|---|---|---|
-| {{view or required scope}} | {{link to entry}} | {{path, environment and proof}} | {{decision and affected element}} | {{Q-ID and blocked change}} |
+| {{C4 System Context, Container, Deployment, Integration, Sequence or ER}} | {{catalogue entry}} | {{path, configuration or document section}} | {{decision and affected element, or none}} | {{Q-ID and blocked change}} |
 
-## Observed path
+**Diagram key messages:** {{what a reader must notice}}.
 
-Use one row per hop from entry through services, storage, integrations and response. For a greenfield boundary, replace nonexistent internal hops with the integration context below.
+### 3.2 System Sequence (Observed Path)
 
-| Order | Caller to receiver | Input and effect | Data / transaction boundary | Failure behavior | Evidence | Test and assertion |
+> *Instruction to be removed: One row per hop from entry through services, storage and integrations to the response. For greenfield, describe the integration context instead.*
+
+| Order | Caller to receiver | Input and effect | Data and transaction boundary | Failure behaviour | Evidence | Test and assertion |
 |---|---|---|---|---|---|---|
-| {{n}} | {{route or event to handler}} | {{validated input and result}} | {{read/write and authority}} | {{propagation or retry}} | {{path:symbol or document section}} | {{test path and what it checks, not assumed pass}} |
+| {{n}} | {{route or event to handler}} | {{validated input and result}} | {{read/write and authority}} | {{propagation or retry}} | {{path:symbol or document section}} | {{test name and what it checks; not an assumed pass}} |
 
-Example format: `2. Hold handler -> store; create one active hold; concurrent request refused; cite the write constraint and its concurrency test.`
+### 3.3 Enterprise Architecture Context
 
-## Dependencies and gaps
+- **Logical components:** {{Architecture Area Logical Model (AALM) components the system implements, with evidence, or Unknown (Q-ID)}}.
+- **Business capabilities:** {{capabilities supported and source}}.
 
-| System or dataset | Producer / consumer | Owner and trust boundary | Dependency or constraint | Observed vs required | Action and evidence needed |
-|---|---|---|---|---|---|
-| {{external service or store}} | {{direction and protocol}} | {{confirmed owner or Unknown}} | {{version, quota or coupling}} | {{gap and IDs}} | {{reuse, change or confirm}} |
+## 4. System Integrations
 
-- **Greenfield context:** {{confirmed absences, expected interfaces and supplied platform constraints; separate inaccessible evidence}}.
+> *Instruction to be removed: API style is Web API, Event API or Data Access API. Integration pattern is Request-Reply, Data Replication, Messaging, Pub-Sub, Modular Frontend, Media Streaming or Other. UI architecture pattern is Modular Frontend or Standalone Application.*
+
+### 4.1 System Integration based on API
+
+| Capability dependency | API provider system | API consumer system | API name | API style | Integration pattern | Status / comment | Evidence |
+|---|---|---|---|---|---|---|---|
+| {{dependency name}} | {{SMC name}} | {{SMC name}} | {{API name and version}} | {{style}} | {{pattern}} | {{prod, dev or prospect; usage comment}} | {{source and revision}} |
+
+### 4.2 System Integration based on UI
+
+| Capability dependency | UI provider system | UI consumer system | UI name | UI architecture pattern | UI integration method | Status / comment |
+|---|---|---|---|---|---|---|
+| {{dependency name}} | {{SMC name}} | {{SMC name}} | {{UI name}} | {{pattern}} | {{deep link, embed or launch}} | {{status and evidence}} |
+
+## 5. Dependencies, Data and Gaps
+
+| System or dataset | Owner and trust boundary | Dependency or constraint | Observed vs required | Action and evidence needed |
+|---|---|---|---|---|
+| {{external service or store}} | {{confirmed owner, or Unknown}} | {{version, quota or coupling}} | {{gap and IDs}} | {{reuse, change or confirm}} |
+
+- **Schema baseline:** {{current keys, uniqueness and nullability; cite both revisions where the ER view and schema disagree}}.
 - **Decision conflicts:** {{accepted ADR, contrary evidence, affected path and authority required}}.
-- **Schema reconciliation:** {{ER relationship vs current keys, uniqueness and nullability; cite both revisions and Q-ID before changing either}}.
-- **Source assumptions:** {{unverified dependency claims and Q-IDs}}.
-- **Unresolved questions:** {{register links for missing evidence, ownership or compatibility and what each blocks}}.
-- **Review history:** {{revision, reviewer and corrections or pending}}.
-- **Resume:** {{next hop or integration to confirm}}.
 
-**Complete when:** A reader can retrace the journey, compare each view with its evidence, or distinguish confirmed greenfield absences from inaccessible sources.
+## 6. Additional Documentation References
+
+| # | Item | Description | Reference and revision | Remark |
+|---|---|---|---|---|
+| {{1}} | {{internal structure, design patterns, technology decisions or data model view}} | {{what it covers}} | {{document title, path or ID and revision}} | {{currency or access limit}} |
+
+## 7. Open Issues
+
+> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
+
+| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
+|---|---|---|---|---|---|---|
+| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+
+## 8. Contributors
+
+| Role | Name, role and organisation |
+|---|---|
+| Responsible | {{accountable architect, or Unknown}} |
+| Contributors | {{engineers and system owners consulted}} |
+
+## 9. Revision History
+
+| Date | Version | Description | Review and approval | Updated by |
+|---|---|---|---|---|
+| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{reviewer, outcome and disposition, or pending}} | {{name or agent}} |

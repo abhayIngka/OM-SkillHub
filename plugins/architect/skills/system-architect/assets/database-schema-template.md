@@ -1,54 +1,89 @@
-# Database design - {{data boundary}}
+# Data Model - {{data boundary}}
 
-- **Version:** {{model revision}}. **Status:** {{document status and blocked sections}}.
-- **Sources:** {{business rules, ADRs, baseline migrations, existing schema, contracts and exact revisions}}.
-- **Links:** {{logical ER diagram ID and revision, data dictionary, trace rows and question register}}.
-- **Decision:** {{confirmed storage model, engine, version and authority, or Unknown with Q-ID}}.
+> *Instruction to be removed: Follow the Ingka data modelling levels. The conceptual model defines WHAT the data means, the logical model defines the structure regardless of technology, and the physical model defines HOW a confirmed engine stores it. If the engine and version are undecided, mark the physical model Blocked with the Q-ID. Never infer a relationship, cardinality or nullable key. Never execute DDL or migrations. Completion check: logical rules reconcile with the ER view, dictionary and contracts; the physical model is evidenced; migration, retention and recovery impacts are explicit.*
 
-## Conceptual and logical model
+| Field | Value |
+|---|---|
+| Status | {{Draft, Reviewed or Stale; blocked sections}} |
+| Version | {{model revision}} |
+| Owner | {{data owner or responsible architect, or Unknown}} |
+| Reference | {{Jira key or source ID}} |
+| Sources | {{business rules, ADRs, baseline migrations, existing schema and contracts with revisions}} |
+| Storage decision | {{confirmed storage model, engine, version and authority, or Unknown (Q-ID)}} |
+| Related artefacts | {{logical ER diagram ID and revision, data dictionary revision, contract IDs}} |
+| Assumptions | {{unverified claims and Q-IDs}} |
+| Last updated | {{YYYY-MM-DD}} |
+| Next action | {{first missing decision or check}} |
 
-Document what the data means independently of how it is stored. Link the ER view; it is not a physical schema.
+## 1. Conceptual Data Model
 
-| Entity ID and definition | Ownership and allowed writers | Business identifier | Invariants | Evidence / question |
+| Data concept | Definition | Data domain | Business owner | Source |
 |---|---|---|---|---|
-| {{entity and meaning}} | {{source of truth and authority}} | {{how instances are distinguished}} | {{rules that always hold}} | {{revision or Q-ID}} |
+| {{concept}} | {{business meaning}} | {{Ingka data domain}} | {{owner, or Unknown}} | {{section and revision, or Q-ID}} |
 
-| Relationship and roles | Cardinality and optionality at each end | Identity and lifecycle dependency | Consistency rule | ER element and source |
-|---|---|---|---|---|
-| {{confirmed association}} | {{minimum and maximum in each direction}} | {{independent or identifying, deletion behavior}} | {{transaction or reconciliation rule}} | {{diagram revision and evidence}} |
+## 2. Logical Data Model
 
-Example gap: `Q-007: Is the association optional?` Keep the confirmed entities. Do not draw a guessed edge or infer a nullable foreign key.
+### 2.1 Entities
 
-## Physical relational model
-
-Use only for a confirmed relational engine and version. If undecided, mark physical design and DDL **Blocked** with the question ID. If a different model is confirmed, cite that decision and use the appropriate section below.
-
-| Schema and table | Column / dictionary ID | Dialect type, length, precision and scale | Nullability and default | Primary / foreign key and referenced columns | Uniqueness, checks and referential actions |
+| Entity ID and name | Definition | Business identifier | Ownership and allowed writers | Invariants | Evidence |
 |---|---|---|---|---|---|
-| {{qualified name}} | {{field mapping}} | {{exact supported type and bounds}} | {{explicit rule}} | {{ordered columns and target}} | {{constraints, ON UPDATE and ON DELETE}} |
+| {{E-01: name}} | {{meaning}} | {{how instances are distinguished}} | {{source of truth and authority}} | {{rules that always hold}} | {{revision or Q-ID}} |
 
-| Known access pattern and evidence | Index or partition key and order | Expected benefit | Write / storage cost and verification |
+### 2.2 Relationships
+
+| Relationship and roles | Cardinality and optionality (each end) | Identifying or independent; deletion behaviour | Consistency rule | ER element and source |
+|---|---|---|---|---|
+| {{confirmed association}} | {{minimum and maximum in each direction}} | {{lifecycle dependency}} | {{transaction or reconciliation rule}} | {{diagram revision and evidence}} |
+
+## 3. Physical Data Model
+
+### 3.1 Relational
+
+| Schema and table | Column / dictionary ID | Type, length, precision and scale | Nullability and default | Primary / foreign key | Uniqueness, checks and referential actions |
+|---|---|---|---|---|---|
+| {{qualified name}} | {{field mapping}} | {{exact supported type}} | {{explicit rule}} | {{ordered columns and target}} | {{constraints, ON UPDATE and ON DELETE}} |
+
+| Access pattern and evidence | Index or partition key | Expected benefit | Write and storage cost; verification |
 |---|---|---|---|
-| {{query, filter, sort, volume and frequency}} | {{columns, strategy or justified omission}} | {{specific operation improved}} | {{trade-off and planned check}} |
+| {{query, filter, sort, volume and frequency}} | {{columns and order, or justified omission}} | {{operation improved}} | {{trade-off and planned check}} |
 
-**Review-only DDL:** {{when in scope, supply the actual dialect-specific statements in a fenced SQL block or link the exact reviewed source; identify engine/version, dependencies and destructive operations}}. Never execute DDL or migrations. Do not emit dialect-specific statements while required choices are unresolved.
+- **Review-only DDL:** {{dialect-specific statements in a fenced SQL block or the reviewed source reference, with engine and version, dependencies and destructive operations flagged; omit while required choices are unresolved}}.
 
-## Non-relational model
+### 3.2 Non-Relational
 
-Use the selected store's own concepts. Do not force tables or foreign keys onto it.
-
-| Collection / document or record shape | Key and partition design | Validation and invariants | Access patterns and consistency | Lifecycle and ownership |
+| Collection or record shape | Key and partition design | Validation and invariants | Access patterns and consistency | Lifecycle and ownership |
 |---|---|---|---|---|
-| {{logical mapping and version}} | {{identity, distribution and ordering}} | {{required fields, bounds and atomic scope}} | {{reads, writes, conflict resolution and evidence}} | {{retention, expiration, deletion and owner}} |
+| {{logical mapping and version}} | {{identity, distribution and ordering}} | {{required fields, bounds and atomic scope}} | {{reads, writes and conflict resolution}} | {{retention, expiry, deletion and owner}} |
 
-## Change design
+### 3.3 Dimensional (Analytical Use Only)
 
-| Baseline to proposed revision | Impact on consumers and compatibility | Migration order and backfill | Reconciliation and pass rule | Rollback limit and recovery | Explicit review |
+| Fact or dimension | Grain | Keys | Measures or attributes | Source |
+|---|---|---|---|---|
+| {{name}} | {{what one row represents}} | {{surrogate and business keys}} | {{list}} | {{logical entity}} |
+
+## 4. Change Design
+
+| Baseline to proposed revision | Consumer and compatibility impact | Migration order and backfill | Reconciliation and pass rule | Rollback limit and recovery | Explicit review |
 |---|---|---|---|---|---|
-| {{object, prior state and delta}} | {{reader/writer versions, contracts and retention}} | {{prerequisites, coexistence and cutover}} | {{counts, invariants or comparison and evidence}} | {{last safe point and irreversible effects}} | {{flag destructive changes; authority, outcome or pending}} |
+| {{object, prior state and change}} | {{reader and writer versions, contracts and retention}} | {{prerequisites, coexistence and cutover}} | {{counts, invariants or comparison}} | {{last safe point and irreversible effects}} | {{destructive change flagged; authority and outcome, or pending}} |
 
-- **Unresolved questions:** {{IDs, blocked elements and safe independent work}}.
-- **Review history:** {{model, ER and contract revisions compared, reviewer and findings}}.
-- **Resume:** {{first missing decision or check}}.
+## 5. Open Issues
 
-**Complete when:** Logical rules reconcile with the ER view, dictionary and contracts; the applicable physical model is evidenced; migration, data retention and recovery impacts are explicit. Unresolved or irreversible changes cannot silently pass review.
+> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
+
+| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
+|---|---|---|---|---|---|---|
+| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+
+## 6. Contributors
+
+| Role | Name, role and organisation |
+|---|---|
+| Responsible | {{data architect or engineer, or Unknown}} |
+| Contributors | {{data owners and engineers consulted}} |
+
+## 7. Revision History
+
+| Date | Version | Description | Review and approval | Updated by |
+|---|---|---|---|---|
+| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{model, ER and contract revisions compared; reviewer and findings, or pending}} | {{name or agent}} |

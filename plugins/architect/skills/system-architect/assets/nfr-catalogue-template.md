@@ -1,32 +1,72 @@
-# NFR catalogue - {{system or journey}}
+# Non-Functional Requirements - {{system or service}}
 
-- **Version:** {{catalogue revision}}. **Status:** {{document status}}.
-- **Sources:** {{PRD IDs, agreements, baseline reports, environment and revisions}}.
-- **Applicability:** {{address performance, availability, recovery, scalability, consistency, privacy, retention, accessibility, observability and cost; justify exclusions}}.
-- **Operating envelope:** {{normal and peak volume, growth and payload sizes with sources; link missing inputs to Q-IDs}}.
+> *Instruction to be removed: Define measurable NFRs in the Ingka NFR format. Consider all areas: design and implementation, build and distribution, documentation and training, testing, observability, security and compliance, performance and KPIs, resilience and fault tolerance (including RTO and RPO), release deployment, cost effectiveness, support and maintenance, code quality and agentic AI, plus availability, scalability, consistency, privacy, retention and accessibility. Keep observed, agreed and proposed values distinct. Team default values are not agreed targets. Completion check: every applicable area maps to a flow and a measurement definition or a named gap; a missing target still blocks dependent decisions.*
 
-## Scenarios
+| Field | Value |
+|---|---|
+| Status | {{Draft, Reviewed or Stale}} |
+| Version | {{catalogue revision}} |
+| Owner | {{responsible role, or Unknown}} |
+| Reference | {{PRD IDs, agreements and Jira key}} |
+| Sources | {{agreements, baseline reports, environments and revisions}} |
+| Reviewers | {{Product Owner and team, or pending}} |
+| Assumptions | {{unverified workload claims and Q-IDs}} |
+| Last updated | {{YYYY-MM-DD}} |
+| Next action | {{next measurement or decision}} |
 
-Use one ID per independently verifiable outcome. Include the relevant load or population. Separate latency percentiles, availability windows, recovery time (RTO) and data loss (RPO) objectives.
+## 1. Introduction
 
-| NFR ID | Attribute and scenario | Metric and unit | Load / population | Measurement window | Verification method and pass rule |
+- **Scope:** {{services and journeys covered}}.
+- **Operating envelope:** {{normal and peak volume, growth and payload sizes with sources, or Q-IDs}}.
+- **Applying the catalogue:** {{new work: all relevant requirements apply; existing components: non-compliance becomes tracked technical debt. Review with the Product Owner}}.
+
+## 2. Stakeholder Scenarios
+
+| Stakeholder | Scenario of use |
+|---|---|
+| {{role}} | {{stimulus, environment and expected response}} |
+
+## 3. Requirements
+
+> *Instruction to be removed: One NFR ID per independently verifiable outcome. Separate latency percentiles, availability windows, RTO and RPO. Applicable is Yes, or No with a reason.*
+
+| NFR ID | Area | Requirement | Scope | Measurement | Target value and authority | Applicable | MoSCoW | Verification method | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| {{NFR-01}} | {{area}} | {{quality required}} | {{services, load or population}} | {{metric, unit, statistic and window}} | {{comparator, value, unit and agreement, or Unknown (Q-ID)}} | {{Yes or No and reason}} | {{priority if supplied}} | {{data source, procedure and pass rule}} | {{note}} |
+
+## 4. Baselines and Evidence
+
+| NFR ID | Observed baseline and conditions | Sourced proposal, if any | Critical or recovery path | Component / data store | Verification gap |
 |---|---|---|---|---|---|
-| {{ID}} | {{stimulus, environment and response}} | {{statistic, unit and measurement boundary}} | {{volume, concurrency or sample}} | {{duration and aggregation}} | {{data source, procedure and threshold comparison}} |
+| {{ID}} | {{value, unit, source and window, or Q-ID}} | {{proposal citation; not agreement}} | {{diagram ID, revision and step}} | {{affected elements}} | {{check ID and remaining proof}} |
 
-## Limits and evidence
+## 5. Gap Analysis and Action Plan
 
-Only record proposals already supported by a cited source. Do not derive a target from a measurement or fill an unknown limit with an example value.
+> *Instruction to be removed: Consider Must and Should requirements. Compliance is Compliant, Non-compliant, Exempt, To investigate or Not applicable.*
 
-| NFR ID | Observed baseline and conditions | Required limit and authority | Sourced proposal, if any | Critical or recovery path | Component / data store | Trace and verification gap |
+| Priority | NFR ID | System | Compliance | Action and tracking reference | Phase | Status |
 |---|---|---|---|---|---|---|
-| {{ID}} | {{value, unit, source and window or Q-ID}} | {{comparator, value, unit and agreement or Q-ID}} | {{proposal citation, not agreement}} | {{diagram ID, revision and step}} | {{confirmed affected elements}} | {{check ID and remaining proof}} |
+| {{1}} | {{ID}} | {{system}} | {{state and evidence}} | {{action and Jira key, or pending}} | {{phase}} | {{status}} |
 
-Example gap: `NFR-2: latency for the confirmed submission path. Target: Unknown (Q-003). Measurement window: Unknown (Q-004). Sizing and pass/fail threshold blocked.`
+**Trade-offs:** {{competing NFR IDs, evidence, impact and decision needed}}.
 
-- **Trade-offs:** {{competing IDs, evidence, impact and decision needed}}.
-- **Source assumptions:** {{unverified workload claims and Q-IDs}}.
-- **Unresolved questions:** {{register links, limit requiring agreement, evidence needed and blocked decisions}}.
-- **Review history:** {{revision, reviewer and which targets, if any, were agreed, with source}}.
-- **Resume:** {{next measurement or decision}}.
+## 6. Open Issues
 
-**Complete when:** Every applicable attribute maps to a flow and measurement definition or a named gap. Measured, agreed and proposed values remain distinct. A missing target still blocks dependent decisions.
+> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
+
+| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
+|---|---|---|---|---|---|---|
+| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+
+## 7. Contributors
+
+| Role | Name, role and organisation |
+|---|---|
+| Responsible | {{accountable architect, or Unknown}} |
+| Contributors | {{engineers, Product Owner and specialists consulted}} |
+
+## 8. Revision History
+
+| Date | Version | Description | Review and approval | Updated by |
+|---|---|---|---|---|
+| {{YYYY-MM-DD}} | {{revision}} | {{significant change; which targets, if any, were agreed and by whom}} | {{reviewer, outcome and disposition, or pending}} | {{name or agent}} |

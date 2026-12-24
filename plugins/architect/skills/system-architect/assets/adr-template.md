@@ -1,46 +1,106 @@
-# {{stable ADR ID}} - {{one decision in active language}}
+# {{ADR ID}} {{ADR title}}
 
-- **Version:** {{record revision}}. **Status:** Proposed.
-- **Sources:** {{requirement IDs, design revision, constraints and evidence links}}.
-- **Decision authority:** {{confirmed authority and explicit decision evidence, otherwise Unknown}}.
-- **Relationships:** {{prior ADR and conflict; proposed successor or accepted supersession link, if applicable}}.
-- **Question and decision links:** {{register IDs, answer sources and reopened questions}}.
+> *Instruction to be removed: Follow the Ingka ADR Template v1.2. Use one ADR per significant decision. Keep an existing ID. For a new ID use the assigned forum scope (ADR-EA-{{forum}}-NNN) or solution scope (ADR-{{domain}}-{{scope}}-NNN); never invent an allocation. Write the title as the decision in active language. Status mapping: Early-stage, In progress, Decision ready, Decision pending and Conditionally Approved mean Proposed; Approved means Accepted and requires a cited decision by the approval body; REJECTED means Rejected. Never overwrite an accepted ADR: propose a successor and record Superseded Decisions. Completion check: one decision with alternatives, linked revisions, consequences and a revising moment, with status evidenced.*
 
-## Context
+## Overview
 
-{{State the decision question, why it matters now, what changed, and which constraints cannot be traded away.}}
+| Field name | ADR-specific content |
+|---|---|
+| Status | {{Early-stage, In progress, Decision ready, Decision pending, Conditionally Approved, Approved or REJECTED}} |
+| Decision summary | {{decision and short motivation once approved or rejected; otherwise pending}} |
+| Jira reference | {{key, or none}} |
+| Impact rating | {{high, medium or low, with reason}} |
+| Digital domain | {{domain, or Unknown}} |
+| Driver | {{person responsible for concluding the ADR, or Unknown}} |
+| Approval body | {{exact forum, council or team name, or Unknown (Q-ID)}} |
+| Contributor | {{people with subject knowledge}} |
+| Informed | {{people affected by the decision}} |
 
-| Option | Fit and evidence | Benefits | Costs or failure modes | Disposition and reason |
+## Decision Execution and Compliance
+
+| Field name | ADR-specific content |
+|---|---|
+| Decision compliance status | {{Red, Amber or Green with evidence, or Unknown}} |
+| Last updated | {{YYYY-MM-DD}} |
+| Decision execution mechanism | {{communication, process or technical mechanism that implements the decision}} |
+| Decision enforcement expectation | {{how strictly it must be followed and how compliance is followed up}} |
+
+## Content
+
+| Field name | ADR-specific content |
+|---|---|
+| ID | {{ADR ID}} |
+| ADR title | {{what will be done, not what is prohibited}} |
+| Subject area | {{architecture, integration, data model, technology platform, security or other}} |
+| Sources | {{requirement IDs, design revision, constraints and evidence}} |
+| Valid from | {{YYYY-MM-DD}} |
+| Revising moment | {{date or measurable trigger and evidence source}} |
+
+### Problem Description
+
+{{The key question this decision answers, why it matters now and what changed.}}
+
+### Motivation
+
+{{Why the decision is needed: background and context.}}
+
+### Assumptions and Constraints
+
+- **Assumptions:** {{unproven premises and Q-IDs; not rationale}}.
+- **Constraints:** {{constraints that cannot be traded away}}.
+
+### Decision Options
+
+> *Instruction to be removed: Include the current choice or no change. Repeat one row per option.*
+
+| Option | Pros | Cons | Implications | Disposition and reason |
 |---|---|---|---|---|
-| {{current choice or no change}} | {{constraint IDs}} | {{what it preserves}} | {{remaining gap}} | {{retain or rule out}} |
-| {{alternative}} | {{supporting evidence}} | {{improvement}} | {{migration and operating burden}} | {{recommend or reject}} |
+| {{Option A: name}} | {{benefits and supporting evidence}} | {{costs or failure modes}} | {{migration and operating burden}} | {{Proposed, Rejected or Retained, and why}} |
 
-## Decision and consequences
+### Proposed or Selected Decision
 
-- **Choice:** {{specific rule or boundary; identify the user's approach choice separately from ADR acceptance}}.
+- **Decision:** {{option and specific rule or boundary}}.
 - **Rationale:** {{decisive constraint, strongest alternative and why it loses}}.
-- **Consequences:** {{benefits, disadvantages, affected components, contracts and trace rows}}.
+- **User approach choice:** {{the user's choice and source, kept separate from ADR acceptance}}.
+- **Decision authority evidence:** {{explicit decision by the approval body, or pending}}.
+
+### Implications
+
+- **Decision implication:** {{benefits, disadvantages, affected components, contracts and trace rows}}.
+- **Limitation:** {{what the decision prevents or constrains}}.
 - **Mitigation and verification:** {{how to limit downside and demonstrate the invariant}}.
-- **Revisit trigger:** {{measurable condition or changed requirement, evidence source and next action}}.
 
-Example only: `ADR-004 (Proposed) would supersede ADR-002 if accepted. The new requirement for atomic reservation conflicts with the earlier split write. Revisit if both records can no longer share a transaction.`
+### Impacted Digital Domains, Products and Requirements
 
-## Diagram and schema impact
+- **Impacted domains or products:** {{list}}.
+- **Derived requirements:** {{new obligations created by this decision}}.
+- **Related decisions:** {{ADR IDs and relationship}}.
+- **Superseded decisions:** {{ADR ID this replaces, only after acceptance; otherwise none}}.
 
-Link the actual elements and revisions. For significant changes keep the baseline and candidate separate. Exclude rejected options from approved views.
+### Risks
+
+| Risk | Impact | Mitigation | Owner |
+|---|---|---|---|
+| {{what could go wrong}} | {{effect}} | {{action}} | {{role, or Unknown}} |
+
+### Addendum - Diagram and Schema Impact
+
+> *Instruction to be removed: Keep baseline and candidate views separate for significant changes. Exclude rejected options from approved views.*
 
 | Before view and element | After view and element | Change in meaning | Schema / contract versions | Checks and approval to renew |
 |---|---|---|---|---|
-| {{ID, revision, node or edge}} | {{distinct view ID, revision and designation}} | {{ownership, relationship or behavior change}} | {{before and after links}} | {{affected gate and recheck}} |
+| {{diagram ID, revision, node or edge}} | {{distinct view ID, revision and designation}} | {{ownership, relationship or behaviour change}} | {{before and after}} | {{affected gate and recheck}} |
 
-## Decision history
+## Open Issues
 
-| Revision | Review history and disposition | Status change | Authority and evidence | Downstream impact |
+> *Instruction to be removed: List only Q-IDs from the project register that affect this decision. Do not create a second register.*
+
+| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
+|---|---|---|---|---|---|---|
+| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+
+## Journal
+
+| Date | Version | Event | Review and status change | Updated by |
 |---|---|---|---|---|
-| {{revision}} | {{reviewer and result or pending}} | {{old to new, if any}} | {{explicit decision source}} | {{designs, tests and reviews to refresh}} |
-
-- **Source assumptions:** {{unproven premises and question IDs, not rationale}}.
-- **Unresolved questions:** {{remaining choice, affected element, consequence and evidence needed}}.
-- **Resume:** {{next review or decision}}.
-
-**Complete when:** One decision has a stable ID, alternatives, linked revisions, consequences and a trigger. Status is evidenced; any accepted predecessor remains intact and governs until its successor is accepted.
+| {{YYYY-MM-DD}} | {{revision}} | {{what happened}} | {{reviewer and outcome; old to new status and decision source; downstream designs, tests and reviews to refresh}} | {{name or agent}} |

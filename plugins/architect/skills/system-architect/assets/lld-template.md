@@ -1,56 +1,111 @@
-# Low-level design - {{component or interaction}}
+# Low Level Design - {{component or interaction}}
 
-- **Version:** {{design revision}}. **Status:** {{document status}}.
-- **Sources:** {{HLD, significant ADRs, NFRs, contracts and exact revisions}}.
-- **Early review:** {{independent Pass record and matching revisions}}.
-- **Invariants:** {{what must always hold, with FR, NFR and trace IDs}}.
+> *Instruction to be removed: Follow the Ingka Low Level Design structure. The LLD stores technology-specific detail for technical people working hands-on with the system and always refers to the HLD. Store secrets in vaults and record only their reference. Start only after the early independent review passes. Completion check: success and partial-failure sequences agree with the component, activity and state views and the contracts, every partial effect has a recovery path and every invariant has a check.*
 
-## View index
+| Field | Value |
+|---|---|
+| Status | {{Draft, Reviewed or Stale}} |
+| Version | {{design revision}} |
+| Owner | {{responsible engineer or architect, or Unknown}} |
+| Reference to High Level Design | {{HLD title and exact revision}} |
+| Sources | {{significant ADRs, NFRs, contracts and exact revisions}} |
+| Early review | {{independent pass record and matching revisions, or pending}} |
+| Publication date | {{YYYY-MM-DD, or not published}} |
+| Assumptions | {{unverified dependency guarantees and Q-IDs}} |
+| Last updated | {{YYYY-MM-DD}} |
+| Next action | {{remaining contract or validation step}} |
 
-Link the [catalogue](diagram-catalogue-template.md) entries, not competing copies. For new views select the relevant [Mermaid patterns](mermaid-diagram-types-template.md).
+## 1. Introduction
 
-| View | Source ID, revision and link | Scope and reason | Cross-check |
+| Invariant | FR / NFR and trace row | Check |
+|---|---|---|
+| {{what must always hold}} | {{IDs}} | {{repeatable assertion}} |
+
+## 2. Component Design
+
+### 2.1 Views
+
+| View | Diagram ID and revision | Scope and reason | Cross-check |
 |---|---|---|---|
-| C4 Level 3 Component | {{per significant container}} | {{operations and owner}} | {{Level 2 boundary and interfaces}} |
-| Level 4 Code | {{class/interface view or justified exclusion}} | {{ambiguity the detail resolves}} | {{confirmed types and methods}} |
+| C4 Component | {{per significant container}} | {{operations and owner}} | {{container boundary and interfaces}} |
+| Code | {{class or interface view, or justified exclusion}} | {{ambiguity the detail resolves}} | {{confirmed types and methods}} |
 | Workflow / activity | {{view}} | {{trigger, guard and exception}} | {{business rule and permission}} |
-| State transitions | {{view}} | {{states, terminal behavior and recovery}} | {{transaction and concurrency rules}} |
+| State transitions | {{view}} | {{states, terminal behaviour and recovery}} | {{transaction and concurrency rules}} |
 
-## Modules and interfaces
+### 2.2 Modules and Interfaces
 
-| Module / confirmed or proposed path | Responsibility | Input and precondition | Output or error | Dependencies and observable check |
+| Module and path | Responsibility | Input and precondition | Output or error | Dependencies and check |
 |---|---|---|---|---|
-| {{module and path status}} | {{single owner of a rule}} | {{operation, type and permissions}} | {{result, errors and side effects}} | {{contract version and test}} |
+| {{module; confirmed or Proposed path}} | {{single owner of a rule}} | {{operation, type and permissions}} | {{result, errors and side effects}} | {{contract version and test}} |
 
-## State and transaction boundaries
+## 3. Behaviour
+
+### 3.1 State and Transaction Boundaries
 
 | Current state | Trigger and guard | Atomic writes / commit point | Next state | Concurrent or repeated call | Recovery |
 |---|---|---|---|---|---|
 | {{state}} | {{actor, input and precondition}} | {{transaction scope and rollback}} | {{durable result}} | {{ordering, unique key or version rule}} | {{retry, compensate or reconcile}} |
 
-{{Identify the source of truth and effects outside the transaction. Cite key scope, lifetime, timeouts, retryable errors, attempt limit, backoff and terminal action. Link unanswered behavior to Q-IDs.}}
+- **Source of truth and external effects:** {{effects outside the transaction; key scope, lifetime, timeouts, retryable errors, attempt limit, backoff and terminal action, or Q-IDs}}.
 
-## Successful flow
+### 3.2 Normal Flow
 
-- **Sequence:** {{diagram ID, revision and editable source link for the normal path}}.
+- **Sequence:** {{diagram ID and revision}}.
 - **Trace:** {{trigger, actor, operation IDs, permission checks, durable commit, reply and observable result}}.
-- **Verification:** {{contract check and acceptance assertion with requirement link}}.
+- **Verification:** {{contract check and acceptance assertion with requirement ID}}.
 
-## Partial failure and recovery
+### 3.3 Partial Failure and Recovery
 
-- **Sequence:** {{diagram ID, revision and editable source link for the partial-failure path}}.
-- **Trace:** {{failure point, committed work, caller-visible result, retry or recovery authority and final state}}.
-- **Revision impact:** {{changed messages, related states and views, evidence for revalidation and stale dependencies}}.
-
-Example gap: `D-008 r2: the reply can be lost after commit. Q-011 blocks the retry branch until duplicate handling is confirmed.`
+- **Sequence:** {{diagram ID and revision}}.
+- **Trace:** {{failure point, committed work, caller-visible result, recovery authority and final state}}.
 
 | Failure or invariant | Expected durable state and caller response | Signal / redaction | Operator action | Test and expected result |
 |---|---|---|---|---|
-| {{fault point or race}} | {{side effects that must and must not occur}} | {{correlation field, metric, threshold and sensitive exclusions}} | {{recovery and proof}} | {{repeatable assertion}} |
+| {{fault point or race}} | {{side effects that must and must not occur}} | {{correlation field, metric, threshold and excluded sensitive data}} | {{recovery and proof}} | {{repeatable assertion}} |
 
-- **Source assumptions:** {{unverified dependency guarantees and Q-IDs}}.
-- **Unresolved questions:** {{register links for missing interface, concurrency or recovery decisions}}.
-- **Review history:** {{revision, reviewer, finding and recheck or pending}}.
-- **Resume:** {{remaining contract or validation step}}.
+## 4. Infrastructure
 
-**Complete when:** Both checked sequence revisions agree with the component, activity and state views and contracts, every partial effect has a recovery path and every invariant has a check.
+{{Runtime, environments, network and scaling configuration, with HLD deployment reference.}}
+
+## 5. Data
+
+{{Store configuration, schema and migration references.}}
+
+## 6. Development
+
+{{Local setup, test isolation from production data and promotion of changes between environments.}}
+
+## 7. Operation
+
+{{Monitoring, alerting, support handling, incident recovery and data-quality checks.}}
+
+## 8. Security
+
+{{Application-to-application and user authentication and authorisation, and protected configuration references. Never include secret values.}}
+
+## 9. References
+
+| # | Item | Description | Reference and revision | Remark |
+|---|---|---|---|---|
+| {{1}} | {{document, repository path or configuration}} | {{what it covers}} | {{ID, path and revision}} | {{note}} |
+
+## 10. Open Issues
+
+> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
+
+| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
+|---|---|---|---|---|---|---|
+| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+
+## 11. Contributors
+
+| Role | Name, role and organisation |
+|---|---|
+| Responsible | {{engineer or architect, or Unknown}} |
+| Contributors | {{engineers and specialists consulted}} |
+
+## 12. Revision History
+
+| Date | Version | Description | Review and approval | Updated by |
+|---|---|---|---|---|
+| {{YYYY-MM-DD}} | {{revision}} | {{significant change; changed messages, states and views; stale dependencies}} | {{reviewer, finding and recheck, or pending}} | {{name or agent}} |

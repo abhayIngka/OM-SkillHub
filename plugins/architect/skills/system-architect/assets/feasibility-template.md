@@ -1,31 +1,81 @@
-# Technical feasibility - {{capability and approach}}
+# {{yyyymmdd-hhmm}} {{Architecture Topic subject}} - Technical Feasibility
 
-- **Version:** {{assessment revision}}. **Status:** {{document status}}.
-- **Sources:** {{requirements, design constraints, dependency evidence and revisions}}.
-- **Verdict:** {{Feasible, Conditional or Blocked}} because {{decisive evidence and scope}}.
-- **Option views:** {{catalogue links and revisions for disputed integration, failure or migration flows; label alternatives Proposed}}.
+> *Instruction to be removed: Use the Ingka Architecture Topic structure to resolve whether a blocking capability or approach is technically possible. The verdict is Feasible (all known hard constraints can be met), Conditional (named uncertainties could change the outcome) or Blocked (no supported path meets a hard constraint). Feasibility never authorises planning. Completion check: the verdict follows from evidence, options stay distinct from target views, and each decisive uncertainty has a bounded experiment or an explicit blocker.*
 
-## Constraint and delivery assessment
+| Field | Value |
+|---|---|
+| Status | {{Draft, Reviewed or Stale}} |
+| Version | {{assessment revision}} |
+| Owner | {{responsible for resolution, or Unknown}} |
+| Reference | {{Jira key or source ID}} |
+| Sources | {{requirements, constraints, dependency evidence and revisions}} |
+| Verdict | {{Feasible, Conditional or Blocked}}, because {{decisive evidence and scope}} |
+| Assumptions | {{unverified dependency claims and Q-IDs}} |
+| Last updated | {{YYYY-MM-DD}} |
+| Next action | {{next feasibility check}} |
 
-| Requirement / NFR | Hard limit or dependency | Available capability and evidence | Fit or gap | Delivery impact | Mitigation and residual risk |
+## 1. Introduction
+
+- **Purpose:** {{question this topic resolves and what it unblocks}}.
+- **Stakeholders:** {{teams and roles that will use the outcome}}.
+- **Trigger and urgency:** {{what is blocked and why now}}.
+- **Key terms:** {{terms needed to read this topic}}.
+
+## 2. Context
+
+{{Significant business and architecture needs and constraints that apply when resolving the topic, with requirement IDs.}}
+
+## 3. Design Goals
+
+| Goal | Motivation | Measurement |
+|---|---|---|
+| {{goal used to judge alternatives}} | {{requirement or principle}} | {{observable criterion}} |
+
+## 4. Solution Analysis
+
+### 4.1 Constraint Assessment
+
+> *Instruction to be removed: Show calculations where relevant, for example peak requests per second multiplied by calls per request, including retries, compared with a sourced quota.*
+
+| Requirement / NFR | Hard limit or dependency | Available capability and evidence | Fit | Delivery impact | Mitigation and residual risk |
 |---|---|---|---|---|---|
-| {{ID}} | {{quota, network, skill, licensing, budget or migration limit and source}} | {{observed value or calculation with units}} | {{supported, uncertain or failed}} | {{blocked work or sequencing}} | {{evidenced option and remaining exposure}} |
+| {{ID}} | {{quota, network, skill, licensing, budget or migration limit and source}} | {{observed value or calculation with units}} | {{Supported, Uncertain or Failed}} | {{blocked work or sequencing}} | {{option and remaining exposure}} |
 
-Show the calculation where relevant, for example `peak requests/s x calls/request = required downstream calls/s`. Account for retries and compare with a sourced quota.
+### 4.2 Option Views
 
-## Experiment - {{repeat for each decisive unknown}}
+| Option | Diagram ID and revision | Disputed flow shown | Designation |
+|---|---|---|---|
+| {{option name}} | {{catalogue entry}} | {{integration, failure or migration flow}} | {{Proposed}} |
 
-| Hypothesis | Timebox and source | Inputs and method | Pass criterion | Fail or inconclusive action |
+### 4.3 Experiments
+
+| Hypothesis | Timebox and authority | Method and environment | Pass criterion | Fail or inconclusive action | Result |
+|---|---|---|---|---|---|
+| {{testable claim}} | {{confirmed maximum duration, or Q-ID}} | {{load, observation point and procedure}} | {{metric, sourced threshold, unit and window}} | {{reject, narrow or gather evidence}} | {{actual evidence, or Not run}} |
+
+## 5. Findings and Recommendations
+
+- **Findings:** {{strengths and limits of each option}}.
+- **Verdict conditions:** {{what would change the verdict and affected trace rows}}.
+- **Recommendation:** {{Proposed next action and who needs the result}}.
+
+## 6. Open Issues
+
+> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
+
+| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
+|---|---|---|---|---|---|---|
+| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+
+## 7. People Involved in Resolution
+
+| Role | Name, role and organisation |
+|---|---|
+| Responsible for resolution | {{name, or Unknown}} |
+| Other people involved | {{architects, engineers and specialists}} |
+
+## 8. Revision History
+
+| Date | Version | Description | Review and approval | Updated by |
 |---|---|---|---|---|
-| {{testable claim}} | {{confirmed maximum duration or Q-ID}} | {{representative environment, load, observation point and procedure}} | {{metric, sourced threshold, unit, window and next decision}} | {{reject, narrow or gather specific evidence}} |
-
-Example format: `Compare the observed downstream call rate at the confirmed peak with the documented quota. If the peak is missing, register the question and hold the capacity verdict.`
-
-- **Results:** {{actual evidence if supplied, otherwise not run}}.
-- **Decision conditions:** {{what changes the verdict and affected trace rows}}.
-- **Source assumptions:** {{unverified dependency claims and their evidence gaps}}.
-- **Unresolved questions:** {{register IDs, blocked comparisons and smallest resolving checks}}.
-- **Review history:** {{revision, reviewer and disposition or pending}}.
-- **Resume:** {{next feasibility check}}.
-
-**Complete when:** The verdict follows from evidence, options remain distinct from target views, and each decisive uncertainty has a bounded test with outcome criteria or an explicit blocker.
+| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{reviewer, outcome and disposition, or pending}} | {{name or agent}} |

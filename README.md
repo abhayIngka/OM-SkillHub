@@ -5,7 +5,7 @@ One GitHub Copilot marketplace for three roles.
 | Role | Plugin | Status |
 | --- | --- | --- |
 | Product Owner | [po](./plugins/po) | Available: agent, skill, templates, and workflow references |
-| System Architect | [architect](./plugins/architect) | Available: agent, skill, templates, and workflow references |
+| System Architect | [architect](./plugins/architect) | Available: agent, skill, Ingka-format templates, and workflow references |
 | Developer | [dev](./plugins/dev) | Coming soon: manifest only |
 
 ## Install Product Owner

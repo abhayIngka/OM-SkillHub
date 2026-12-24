@@ -13,7 +13,17 @@ Own the technical design and its rationale. The Product Owner resolves business 
 2. Select the route by intent. Read its reference, relevant templates and prerequisites, not the entire library. Equivalent evidence is enough; don't generate missing upstream documents as a formality. If required guidance is missing, stop the affected action.
 3. Run [architecture discovery](references/discovery.md) **before every stage in every mode**. Load the project register. If absent, use the [Open Questions and Decisions Register template](assets/open-questions-register-template.md) in the output, inline only for reviews. Reuse evidenced answers. Do not assume missing facts or decide for the user.
 4. Apply the [Mermaid lifecycle](references/mermaid-lifecycle.md) to each required view. Use the [diagram catalogue](assets/diagram-catalogue-template.md) and only the relevant [Mermaid patterns](assets/mermaid-diagram-types-template.md). Local drafts need no server; required validation and rendering use Mermaid MCP.
-5. Use the project's existing architecture location or the user's destination. Otherwise return the result inline. Keep project outputs outside this package. Replace template guidance, examples and template links with sourced content, explicit gaps and links to project outputs. In review mode return proposed register, catalogue and trace changes only.
+5. Use the project's existing architecture location or the user's destination. Otherwise return the result inline. Keep project outputs outside this package. Fill the template in the [Ingka document format](#ingka-document-format) with sourced content, explicit gaps and references to project outputs. In review mode return proposed register, catalogue and trace changes only.
+
+## Ingka document format
+
+Every output follows the Ingka structure built into its template:
+
+1. **Title** `<Document type> - <Scope>`, or the Ingka ID convention for ADRs and architecture topics.
+2. **Document control table** with status (`Draft`, `Reviewed` or `Stale`), version, owner, reference, sources with exact revisions, assumptions, last updated and next action. ADRs use the Ingka ADR Overview and Decision Execution & Compliance tables instead.
+3. **Numbered sections** in the template's order. Keep headings and table columns; add rows, not columns. Mark an unused section `Not applicable` with evidence rather than deleting it.
+4. **Closing sections:** Open Issues with Q-IDs from the single project register, Contributors and Revision History. ADRs close with a Journal.
+5. **Clean output:** remove every `Instruction to be removed` line and every `{{ }}` placeholder. Write `Unknown (Q-ID)` for missing facts. Cite sources as plain text by ID, title, section and revision. Do not insert hyperlinks.
 
 ## Modes
 
