@@ -1,39 +1,89 @@
-# Security and compliance assessment - {{system and scope}}
+# Security and Compliance Assessment - {{system and scope}}
 
-- **Version:** {{assessment revision}}. **Status:** {{document status}}.
-- **Sources:** {{design, contracts, data inventory, applicable policy sections and revisions}}.
-- **Boundary:** {{systems, environments, parties and exclusions}}.
-- **Limits:** {{material not inspected, obligations awaiting confirmation and effect on conclusions}}. This assessment is not certification.
-- **Applicability:** {{confirmed data classes, jurisdiction, regulation and residency rules with source or Q-ID}}.
+> *Instruction to be removed: Follow the Ingka Security Baseline and Threat Modeling structures. This assessment is not certification. Use field names and data classes, never real values. Applicable privacy assessments include Privacy by Design (PbD), Data Protection Impact Assessment (DPIA), Transfer Impact Assessment (TIA), Legitimate Interest Assessment (LIA), Business Impact Assessment (BIA), Country Risk Assessment (CRA) and Analytics Compatibility Assessment (ACA); their applicability must be confirmed, not assumed. Explain why a control does not apply instead of dropping it. Completion check: each sensitive flow maps to applicable obligations, evidence or a stated gap, and every material remediation has a recheck.*
 
-## Data and trust
+| Field | Value |
+|---|---|
+| Status | {{Draft, Reviewed or Stale}} |
+| Version | {{assessment revision}} |
+| Owner | {{responsible architect or security champion, or Unknown}} |
+| Reference | {{Jira key or source ID}} |
+| Sources | {{design, contracts, data inventory and applicable policy sections with revisions}} |
+| Boundary | {{systems, environments, parties and exclusions}} |
+| Limits | {{material not inspected and obligations awaiting confirmation}} |
+| Assumptions | {{unconfirmed applicability claims; excluded from conclusions}} |
+| Last updated | {{YYYY-MM-DD}} |
+| Next action | {{next control or evidence request}} |
+
+## 1. Introduction
+
+- **Purpose and scope:** {{what is assessed and why}}.
+- **Applicability:** {{confirmed data classes, jurisdictions, regulations, residency rules and applicable metal rating, with source or Q-ID}}.
+
+## 2. Compliance Standards
+
+| Standard, policy or assessment | Version and section | Applicability and source | Status and reference |
+|---|---|---|---|
+| {{internal policy, regulation, baseline or privacy assessment}} | {{revision}} | {{why it applies, or Unknown (Q-ID)}} | {{completed, in progress, not started or not applicable with evidence}} |
+
+## 3. Data Classification and Trust
 
 | Field or data class | Purpose, owner and authority | Source to destination / trust crossing | Access and isolation | Encryption and key responsibility | Retention and deletion |
 |---|---|---|---|---|---|
 | {{field names only}} | {{confirmed use and owner}} | {{include storage, logs, backups and transfers}} | {{identity, permission and resource scope}} | {{in transit and at rest}} | {{basis, lifetime, copies and deletion proof}} |
 
-## Control locations
+## 4. Threat Model
 
-Reference trust boundaries, sensitive data flows and authentication/authorization sequences. In review-only work propose annotations here without editing the views.
+### 4.1 Use Cases
 
-| Diagram ID, revision and step | Field / dictionary ID | Identity, role and tenant boundary | Control and enforcement location | Evidence or blocked Q-ID |
-|---|---|---|---|---|
-| {{catalogue link and crossing}} | {{data class, not a value}} | {{principal and permitted action}} | {{control ID and component}} | {{source or missing proof}} |
+| ID | Use case | Description | Diagram ID and revision |
+|---|---|---|---|
+| {{UC-01}} | {{name}} | {{actor and data handled}} | {{trust boundary or sequence view}} |
 
-## Control decisions
+### 4.2 Threats and Countermeasures
 
-| Control and source | Affected flow / trace ID | Required behavior | Design or implementation evidence | Gap and impact | Remediation and verification |
+| Use case | Threat category | Vulnerability category | Technology | Threat | Countermeasure | Verification | Severity | Tracking reference |
+|---|---|---|---|---|---|---|---|---|
+| {{UC-ID}} | {{authentication, authorisation, injection, data exposure, availability or other}} | {{category}} | {{web, mobile, service-to-service, database or other}} | {{attacker action and goal}} | {{control and enforcement location}} | {{test or evidence, or Not run}} | {{Critical, Major or Minor}} | {{Jira key, or pending}} |
+
+## 5. Security Controls
+
+| Control or setting | Description and source | Firm option (recommended) | Flexible option and rationale | Enforcement location | Evidence or Q-ID |
 |---|---|---|---|---|---|
-| {{policy version and section or unconfirmed}} | {{boundary or field}} | {{testable obligation}} | {{class, revision and citation}} | {{severity and exposure}} | {{action, confirmed responsibility, recheck and expected result}} |
+| {{control ID}} | {{testable obligation and policy section}} | {{required value or behaviour}} | {{permitted alternative, trade-off and conditions}} | {{diagram ID, revision, step and component}} | {{design or implementation evidence, or gap}} |
 
-Include authorization, data minimization, audit event content, redaction, log access and restoration of retained data. Explain why a control does not apply rather than dropping it.
+> *Instruction to be removed: Cover authorisation, data minimisation, audit event content, redaction, log access and restoration of retained data.*
 
-Example only: `A design calls for deletion from the main store but does not address retained copies. Record the missing retention basis and request evidence of the deletion and restore procedure.`
+## 6. Gaps and Remediation
 
-- **Residual risks:** {{what remains, who can decide and any documented exception}}.
-- **Source assumptions:** {{unconfirmed applicability claims excluded from conclusions}}.
-- **Unresolved questions:** {{register links for missing authority, classification, control text or proof}}.
-- **Review history:** {{revision, reviewer, findings, changes and recheck evidence or pending}}.
-- **Resume:** {{next control or evidence request}}.
+| Control | Affected flow / trace ID | Gap and impact | Severity | Remediation | Verification and expected result | Responsibility |
+|---|---|---|---|---|---|---|
+| {{control ID}} | {{boundary or field}} | {{exposure}} | {{Critical, Major or Minor}} | {{action}} | {{recheck and result}} | {{confirmed owner, or Unknown}} |
 
-**Complete when:** Each sensitive flow maps to applicable obligations, evidence or a stated gap, and every material remediation has a recheck. No invented policy or implied certification.
+## 7. Auditing and Review
+
+- **Monitoring and audit:** {{how compliance is monitored and audited}}.
+- **Exceptions and deviations:** {{documented exceptions, authority and expiry, or none}}.
+- **Residual risks:** {{what remains and who can accept it}}.
+- **Review cadence:** {{how often this assessment is reviewed and by whom}}.
+
+## 8. Open Issues
+
+> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
+
+| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
+|---|---|---|---|---|---|---|
+| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+
+## 9. Contributors
+
+| Role | Name, role and organisation |
+|---|---|
+| Responsible | {{architect or security champion, or Unknown}} |
+| Contributors | {{security, privacy and engineering specialists consulted}} |
+
+## 10. Revision History
+
+| Date | Version | Description | Review and approval | Updated by |
+|---|---|---|---|---|
+| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{reviewer, findings, changes and recheck evidence, or pending}} | {{name or agent}} |

@@ -14,8 +14,8 @@
     },
     {
       "name": "architect",
-      "description": "System Architect agent and skill for architecture discovery, diagrams, data contracts, design review, and development handoff.",
-      "version": "1.0.0",
+      "description": "System Architect agent and skill for architecture discovery, diagrams, data contracts, design review, and development handoff, with templates in Ingka document formats.",
+      "version": "1.1.0",
       "source": "./plugins/architect"
     },
     {

@@ -1,12 +1,27 @@
-# Mermaid source patterns
+# Mermaid Diagram Patterns
 
-Select one pattern per confirmed need. These are synthetic syntax examples, not project facts, approved designs or verified renders. Replace all sample actors, technologies, protocols, data, relationships and behavior with evidence. Omit unsupported elements and link gaps to question IDs. Do not copy this library into the project.
+> *Instruction to be removed: Reference library, not a project output; do not copy it into the project. Choose the Ingka view type in the diagram catalogue first, then one pattern per confirmed need. These are synthetic syntax examples, not project facts, approved designs or verified renders. Replace all sample actors, technologies, protocols, data, relationships and behaviour with evidence. Omit unsupported elements and note gaps as Q-IDs beside the diagram. Use official SMC system names and add a legend where notation is not obvious. Keep each source in one fenced block or the body alone in a .mmd file, register it in the diagram catalogue (ID, title, view type, designation, location, revision, status, sources, Q-IDs and review history) and apply the Mermaid lifecycle to the exact edited source. Completion check: the pattern reflects only supported facts, has one canonical location and a catalogue entry, and syntax, rendering, readability and meaning checks are evidenced for its revision.*
 
-For each source, complete the [catalogue entry](diagram-catalogue-template.md): ID, title, scope, designation, location, revision, status, source links, open questions and review history. Apply the [Mermaid lifecycle](../references/mermaid-lifecycle.md) to the exact edited source. Use either one fenced block or the body alone in a `.mmd` file.
+## Integration Scenario Documentation
 
-## C4 Level 1 - system context
+> *Instruction to be removed: Ingka solution design policy (EA-RULE-SADP-SINT) documents each integration scenario with one or more sequence diagrams plus this use case description. Solution sequences use capability names; integration sequences use the actual API or UI names.*
 
-Show actors, the system in scope and confirmed external systems, not its internals.
+| Section | Content |
+|---|---|
+| Use case name | {{UC ID and name}} |
+| Purpose | {{business outcome}} |
+| Actors | {{users and SMC systems}} |
+| Pre-conditions | {{required state}} |
+| Triggers | {{event or action that starts the scenario}} |
+| Normal flow | {{numbered steps; sequence diagram ID and revision}} |
+| Alternative flows | {{failure and exception paths; sequence diagram ID and revision}} |
+| Business rules | {{rules and source}} |
+| Non-functional requirements | {{NFR IDs}} |
+| Open issues | {{Q-IDs}} |
+
+## C4 System Context (Level 1)
+
+Show actors, the system in scope and confirmed external systems, not its internals. For a System Landscape, place several in-scope systems and their capability dependencies.
 
 ```mermaid
 C4Context
@@ -18,7 +33,7 @@ C4Context
     Rel(systemS, external, "Requests decision", "HTTPS")
 ```
 
-## C4 Level 2 - containers
+## C4 Container (Level 2)
 
 Show logical application and data boundaries. Do not infer deployment instances from this view.
 
@@ -36,7 +51,7 @@ C4Container
     Rel(api, store, "Writes record", "SQL")
 ```
 
-## C4 Level 3 - components
+## C4 Component (Level 3)
 
 Expand one significant container and show the interfaces crossing its boundary.
 
@@ -54,7 +69,7 @@ C4Component
     Rel(writer, store, "Writes record", "SQL")
 ```
 
-## C4 Level 4 - code
+## Code (Level 4)
 
 Use only when a confirmed class or interface detail resolves a design question.
 
@@ -70,7 +85,7 @@ classDiagram
     Handler --> Writer : saves validated record
 ```
 
-## Deployment topology
+## Deployment
 
 Map each runtime instance to its logical container, actual environment and known zone.
 
@@ -86,9 +101,9 @@ C4Deployment
     Rel(apiInstance, storeInstance, "Writes record", "SQL")
 ```
 
-## C4-style flowchart (fallback)
+## C4-Style Flowchart (Fallback and Logical Component Dependency)
 
-Use only when native C4 is unsupported and the approved endpoint supports flowcharts. Preserve the corresponding native view's level, boundaries and relationships, not both source variants.
+Use when native C4 is unsupported and the approved endpoint supports flowcharts, preserving the native view's level, boundaries and relationships, not both source variants. Also use it for Logical Component Dependency views, labelled with AALM component names.
 
 ```mermaid
 flowchart LR
@@ -103,7 +118,7 @@ flowchart LR
     api -->|"Writes record - SQL"| store
 ```
 
-## Business workflow, activity or operational flow
+## Business Workflow and Activity
 
 Name the actor, decision, guard, successful outcome and exception. For migration or rollback, show checks and stop conditions.
 
@@ -114,9 +129,9 @@ flowchart TD
     B -->|"No"| D["Return validation error"]
 ```
 
-## Trust crossing, integration or data lineage
+## Software Data Flow and Trust Boundary
 
-Label control locations, data transformations, direction and known protocol. Do not include record values.
+Use for Software Data Flow and Software Integration views. Label control locations, data concepts, transformations, direction, API names and known protocols. Do not include record values.
 
 ```mermaid
 flowchart LR
@@ -127,7 +142,7 @@ flowchart LR
     C -->|"Validated record - SQL"| D[("Record store")]
 ```
 
-## Sequence - success
+## Sequence - Normal Flow
 
 Use the actual producer, consumer, operation and durable effect. Include the acknowledgement.
 
@@ -142,7 +157,7 @@ sequenceDiagram
     S-->>A: Confirm result
 ```
 
-## Sequence - partial failure
+## Sequence - Alternative Flow (Partial Failure)
 
 Show the point of failure, durable state, caller outcome and confirmed recovery. Do not add an unspecified retry.
 
@@ -161,7 +176,7 @@ sequenceDiagram
     S-->>A: Confirm original result
 ```
 
-## State transitions
+## State Transitions
 
 Use only supported triggers, guards and terminal states. Label how a failed transition affects durable state.
 
@@ -174,7 +189,7 @@ stateDiagram-v2
     Recorded --> [*]
 ```
 
-## Logical entity relationships
+## Logical Data Model (ER)
 
 Confirm both ends, optionality and identifying behavior before adding an edge. If unknown, list the confirmed entities without that edge and cite the question beside the diagram.
 
@@ -188,5 +203,3 @@ erDiagram
         string identifier
     }
 ```
-
-**Complete when:** The selected pattern reflects only supported facts, has one canonical location and a catalogue entry, and the required syntax, rendering, readability and meaning checks are evidenced for its revision.

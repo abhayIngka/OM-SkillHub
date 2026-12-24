@@ -1,46 +1,79 @@
-# Development handoff - {{system and approved design revision}}
+# Development Handoff - {{system and approved design revision}}
 
-- **Version:** {{handoff revision}}. **Status:** {{document status}}.
-- **Sources:** {{PRD and design set, exact revisions and authoritative locations}}.
-- **Scope:** {{intended behavior, exclusions and technical constraints}}.
-- **Readiness basis:** {{independent early and integrated reviews, blocking rechecks, cleared register and explicit user approval of the same design revision}}.
+> *Instruction to be removed: Index the approved design set for the receiving engineering team. Ingka has no dedicated handoff template; this follows the Ingka references-table, operations and revision-history conventions. Refer to existing artefacts by ID and revision rather than copying divergent versions. No implementation, deployment, publication or attachment upload is implied. Completion check: Engineering can find every approved artefact, editable diagram, schema and check, start with a dependency-safe task, and identify rollout limits, rollback and risks.*
 
-## Start here
+| Field | Value |
+|---|---|
+| Status | {{Draft, Reviewed or Stale}} |
+| Version | {{handoff revision}} |
+| Owner | {{responsible architect, or Unknown}} |
+| Receiving team | {{engineering team and contact role, or Unknown}} |
+| Reference | {{Jira epic or source ID}} |
+| Readiness basis | {{independent early and integrated reviews, blocking rechecks, cleared register and explicit user approval of the same revision}} |
+| Assumptions | {{unverified non-blocking claims excluded from scope}} |
+| Last updated | {{YYYY-MM-DD}} |
+| Next action | {{next documentation action, or handoff complete}} |
 
-| Artifact and link | Revision | What it governs | Dependencies or relevant sections |
-|---|---|---|---|
-| {{implementation plan}} | {{plan version}} | {{first verifiable outcome and order}} | {{entry conditions and task IDs}} |
-| {{design or evidence}} | {{pinned version}} | {{responsibility, choice or guarantee}} | {{dependent modules, checks or decisions}} |
+## 1. Introduction
 
-Index the HLD, ADRs, LLD, NFRs, controls, validation and traceability. Link the Open Questions and Decisions Register with current dispositions, the approved diagram catalogue, contracts, logical and applicable physical schema, migration design and data dictionary. Link existing sources rather than copying divergent versions.
+- **Purpose:** {{what the receiving team needs to start}}.
+- **Scope:** {{intended behaviour, exclusions and technical constraints}}.
+- **Start with:** {{first plan task ID, its entry conditions and why it comes first}}.
 
-## Editable diagrams and verification
+## 2. Approved Design Set
 
-| Catalogue entry and approved revision | Editable Mermaid source | Available render and format | Verification evidence | Dependent plan tasks |
+| # | Item | Description | Reference and revision | Remark |
 |---|---|---|---|---|
-| {{ID, title and revision}} | {{canonical .mmd or fenced block link}} | {{permitted reference at the same revision or unavailable}} | {{syntax, render, readability and meaning checks}} | {{task IDs and related schema or contract}} |
+| 1 | Implementation and Release Plan | {{task order and first outcome}} | {{ID and revision}} | {{entry conditions}} |
+| 2 | Solution High Level Design | {{boundaries and responsibilities}} | {{ID and revision}} | {{note}} |
+| 3 | Architecture Decision Records | {{decisions governing implementation}} | {{IDs and revisions}} | {{status}} |
+| 4 | Low Level Design | {{interfaces, states and recovery}} | {{ID and revision}} | {{note}} |
+| 5 | Non-Functional Requirements | {{agreed limits}} | {{ID and revision}} | {{note}} |
+| 6 | API and Data Contracts | {{exchanges}} | {{IDs and versions}} | {{note}} |
+| 7 | Data Model and Data Dictionary | {{logical, physical and field definitions}} | {{IDs and revisions}} | {{note}} |
+| 8 | Security and Compliance Assessment | {{controls and remediation}} | {{ID and revision}} | {{note}} |
+| 9 | Architecture Review | {{verdict and residual risks}} | {{ID and revision}} | {{note}} |
+| 10 | Open Issues and Decisions Register | {{current dispositions}} | {{revision}} | {{note}} |
+| 11 | Diagram Catalogue and traceability | {{approved views and trace table}} | {{revisions}} | {{note}} |
 
-## Acceptance and dependencies
+## 3. Diagrams
 
-| FR / NFR and trace link | ADR / module | Prerequisite task or external dependency | Contract check | Acceptance test and expected result | Evidence still needed |
+| Catalogue entry and approved revision | Editable source location | Available render and format | Verification evidence | Dependent tasks |
+|---|---|---|---|---|
+| {{ID, title and revision}} | {{canonical .mmd file or document block}} | {{permitted reference at the same revision, or unavailable}} | {{syntax, render, readability and meaning checks}} | {{task IDs and related schema or contract}} |
+
+## 4. Acceptance and Dependencies
+
+| FR / NFR and trace row | ADR / module | Prerequisite task or external dependency | Contract check | Acceptance test and expected result | Evidence still needed |
 |---|---|---|---|---|---|
-| {{ID and AC}} | {{decision and boundary}} | {{dependency and readiness signal}} | {{versions, producer and consumer}} | {{Given / When / Then, including failure}} | {{planned proof, not assumed pass}} |
+| {{ID and acceptance criterion}} | {{decision and boundary}} | {{dependency and readiness signal}} | {{versions, producer and consumer}} | {{Given / When / Then, including failure}} | {{planned proof; not an assumed pass}} |
 
-Example only: `FR-7 -> ADR-004 -> T-02. Given a committed hold and a lost reply, when the caller repeats the same request, then the ID is unchanged and the stored count is one.`
+## 5. Transition and Operations
 
-## Transition and operations
-
-Link the rollout, migration and rollback workflows, or cite a confirmed exclusion. Include backfill and reconciliation checks, irreversible limits and explicit review where required.
-
-| Phase | Prerequisite and plan link | Success signal and window | Failure trigger | Recovery / rollback and verification |
+| Phase | Prerequisite and plan task | Success signal and window | Failure trigger | Recovery / rollback and verification |
 |---|---|---|---|---|
 | {{migration, rollout or operational readiness}} | {{coexistence, data checks and sequence}} | {{measure and threshold}} | {{stop condition}} | {{restore or reconcile, then prove consistency}} |
 
 - **Operations:** {{monitoring, alerts, runbooks, support contacts if confirmed and responsibility gaps}}.
 - **Remaining risks:** {{exposure, mitigation, escalation trigger and decision evidence}}.
-- **Source assumptions:** {{unverified non-blocking claims explicitly excluded from the approved scope}}.
-- **Unresolved questions:** {{non-blocking register IDs only; flag any change that invalidates the handoff}}.
-- **Review history:** {{revision, reviewer, findings and disposition or pending}}.
-- **Resume:** {{next documentation action, or handoff complete; execution belongs to Engineering}}.
 
-**Complete when:** Engineering can resolve the approved artifacts, editable diagrams, available renders, schemas and checks, begin with a dependency-safe task and identify rollout limits, rollback and risks. No implementation, deployment, publication or attachment upload is implied.
+## 6. Open Issues
+
+> *Instruction to be removed: Non-blocking Q-IDs only. Flag any change that invalidates the handoff.*
+
+| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
+|---|---|---|---|---|---|---|
+| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+
+## 7. Contributors
+
+| Role | Name, role and organisation |
+|---|---|
+| Responsible for Solution Design | {{name, or Unknown}} |
+| Receiving engineering team | {{team and roles}} |
+
+## 8. Revision History
+
+| Date | Version | Description | Review and approval | Updated by |
+|---|---|---|---|---|
+| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{reviewer, findings and disposition, or pending}} | {{name or agent}} |

@@ -1,24 +1,39 @@
 # Open Questions and Decisions Register - {{project}}
 
-- **Version:** {{register revision}}. **Status:** {{document status}}.
-- **Sources:** {{scope, current and approved revisions, applicable standards and decision records}}.
-- **Next question:** {{highest-impact blocking ID and the decision it changes}}.
+> *Instruction to be removed: Keep one register for the whole project, following the Ingka Open Issues format. Add one row per question, not per appearance of the same gap. Reuse stable Q-IDs and reopen an Answered question under the same ID when its evidence changes. Priority does not determine whether a question blocks work. An answer to a fact question is not approval of a design or ADR. Completion check: every gap is linked to its consequences, duplicate questions reuse IDs, answers have current sources and no Open or Deferred blocker is treated as resolved.*
 
-Use one register across stages. Add one row per decision, not per appearance of the same gap. Follow [discovery](../references/discovery.md). Link to these rows from project artifacts; do not copy this template into each stage.
+| Field | Value |
+|---|---|
+| Status | {{Draft, Reviewed or Stale}} |
+| Version | {{register revision}} |
+| Owner | {{responsible architect, or Unknown}} |
+| Reference | {{Jira key or project ID}} |
+| Sources | {{scope, current and approved revisions, standards and decision records}} |
+| Next question | {{highest-impact blocking Q-ID and the decision it changes}} |
+| Last updated | {{YYYY-MM-DD}} |
 
-| ID | stage | question | why it matters | evidence or conflict | affected artifacts | blocking for | owner if known | status | answer and source | decision/ADR link |
-|---|---|---|---|---|---|---|---|---|---|---|
-| {{Q-001}} | {{first stage and later uses}} | {{one plain-language decision}} | {{what changes}} | {{sources, sections and revisions, or missing fact}} | {{document, diagram and schema IDs}} | {{specific section, check or gate}} | {{confirmed authority or Unknown}} | {{Open, Deferred or Answered}} | {{exact answer with citation and scope, or unanswered}} | {{linked decision or pending}} |
+## 1. Open Issues
 
-Example only: `Q-001 | 09 | Which database engine and version are approved? | Determines the dialect | No approved engine in the decision set | Schema | Physical design and DDL | Unknown | Open | Unanswered | Pending`.
+> *Instruction to be removed: Prio is High, Medium or Low. Resp is the person responsible for the resolution process; Authority is who can decide. Status is Open, Deferred or Answered.*
 
-## Decision and review history
+| Topic ID | Stage | Subject | Description and impact | Evidence or conflict | Affected artefacts | Blocks | Resp / authority | Prio | Status | Answer and source | Decision reference |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| {{Q-001}} | {{first stage and later uses}} | {{one plain-language decision}} | {{what changes}} | {{sources, sections and revisions, or missing fact}} | {{document, diagram and schema IDs}} | {{section, check or gate}} | {{names, or Unknown}} | {{priority}} | {{status}} | {{exact answer with source and scope, or unanswered}} | {{ADR, SDD or AD ID, or pending}} |
 
-| Question ID | Register revision | Prior answer and source | New evidence or changed scope | Transition and reason | Affected reviews / approvals |
+## 2. Decision Log
+
+| Decision ID | Date | Decision | Resolves | Authority and evidence | Status |
 |---|---|---|---|---|---|
-| {{same stable ID}} | {{revision}} | {{preserve the earlier answer}} | {{citation and revision}} | {{e.g. Answered to Open}} | {{IDs requiring recheck}} |
+| {{ADR, SDD or AD ID}} | {{YYYY-MM-DD}} | {{decision statement}} | {{Q-IDs}} | {{who decided and source}} | {{Proposed, Accepted, Rejected or Superseded}} |
 
-- **Unresolved questions:** {{prioritized IDs, blocked work and work still supported by evidence}}.
-- **Resume:** {{last confirmed revisions and first unresolved dependency}}.
+## 3. Question History
 
-**Complete when:** Every gap is linked to its consequences, duplicate questions reuse IDs, answers have current sources and no Open or Deferred blocker is treated as resolved.
+| Topic ID | Register revision | Prior answer and source | New evidence or changed scope | Transition and reason | Affected reviews / approvals |
+|---|---|---|---|---|---|
+| {{same Q-ID}} | {{revision}} | {{earlier answer, preserved}} | {{source and revision}} | {{for example Answered to Open}} | {{IDs requiring recheck}} |
+
+## 4. Revision History
+
+| Date | Version | Description | Review and approval | Updated by |
+|---|---|---|---|---|
+| {{YYYY-MM-DD}} | {{revision}} | {{questions added, answered or reopened}} | {{reviewer, or not required}} | {{name or agent}} |
