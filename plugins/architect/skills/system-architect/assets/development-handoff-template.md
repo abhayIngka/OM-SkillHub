@@ -1,46 +1,38 @@
 # Development Handoff - {{system and approved design revision}}
 
-> *Instruction to be removed: Index the approved design set for the receiving engineering team. Ingka has no dedicated handoff template; this follows the Ingka references-table, operations and revision-history conventions. Refer to existing artefacts by ID and revision rather than copying divergent versions. No implementation, deployment, publication or attachment upload is implied. Completion check: Engineering can find every approved artefact, editable diagram, schema and check, start with a dependency-safe task, and identify rollout limits, rollback and risks.*
+> *Instruction to be removed: Index of the approved design set for the receiving team; Ingka has no handoff template. Rules and completion check in [12 Development handoff](../references/12-development-handoff.md).*
 
-| Field | Value |
-|---|---|
-| Status | {{Draft, Reviewed or Stale}} |
-| Version | {{handoff revision}} |
-| Owner | {{responsible architect, or Unknown}} |
-| Receiving team | {{engineering team and contact role, or Unknown}} |
-| Reference | {{Jira epic or source ID}} |
-| Readiness basis | {{independent early and integrated reviews, blocking rechecks, cleared register and explicit user approval of the same revision}} |
-| Assumptions | {{unverified non-blocking claims excluded from scope}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Next action | {{next documentation action, or handoff complete}} |
+> *Instruction to be removed: Copy the [document control](_common/document-control.md) block. Add **Receiving team** (team and contact role, or Unknown) and **Readiness basis** (both independent reviews, blocking rechecks, cleared register and explicit user approval of the same revision).*
 
 ## 1. Introduction
 
 - **Purpose:** {{what the receiving team needs to start}}.
 - **Scope:** {{intended behaviour, exclusions and technical constraints}}.
 - **Start with:** {{first plan task ID, its entry conditions and why it comes first}}.
+- **Read first:** {{accepted ADRs, EA and Solution format, covering the areas to change; ADR index or dashboard label such as `solution-scope-<scope>`}}.
+- **Backlog link:** {{how each plan task maps to the PO's JIRA Epics/Stories/Tasks on Digital Product and Software System level; the PO owns and prioritises them}}.
 
 ## 2. Approved Design Set
 
-| # | Item | Description | Reference and revision | Remark |
+| # | Item | Description | Link | Remark |
 |---|---|---|---|---|
-| 1 | Implementation and Release Plan | {{task order and first outcome}} | {{ID and revision}} | {{entry conditions}} |
-| 2 | Solution High Level Design | {{boundaries and responsibilities}} | {{ID and revision}} | {{note}} |
-| 3 | Architecture Decision Records | {{decisions governing implementation}} | {{IDs and revisions}} | {{status}} |
-| 4 | Low Level Design | {{interfaces, states and recovery}} | {{ID and revision}} | {{note}} |
-| 5 | Non-Functional Requirements | {{agreed limits}} | {{ID and revision}} | {{note}} |
-| 6 | API and Data Contracts | {{exchanges}} | {{IDs and versions}} | {{note}} |
-| 7 | Data Model and Data Dictionary | {{logical, physical and field definitions}} | {{IDs and revisions}} | {{note}} |
-| 8 | Security and Compliance Assessment | {{controls and remediation}} | {{ID and revision}} | {{note}} |
-| 9 | Architecture Review | {{verdict and residual risks}} | {{ID and revision}} | {{note}} |
-| 10 | Open Issues and Decisions Register | {{current dispositions}} | {{revision}} | {{note}} |
-| 11 | Diagram Catalogue and traceability | {{approved views and trace table}} | {{revisions}} | {{note}} |
+| 1 | Implementation and Release Plan | {{task order and first outcome}} | {{plain-text ID and revision}} | {{entry conditions}} |
+| 2 | Solution High Level Design | {{boundaries and responsibilities}} | | |
+| 3 | Architecture Decision Records | {{decisions governing implementation}} | | {{Ingka status}} |
+| 4 | Low Level Design | {{interfaces, states and recovery}} | | |
+| 5 | Non-Functional Requirements | {{agreed limits}} | | |
+| 6 | API and Data Contracts | {{exchanges}} | | |
+| 7 | Data Model and Data Dictionary | {{logical, physical and field definitions}} | | |
+| 8 | Security and Compliance Assessment | {{controls and remediation}} | | |
+| 9 | Architecture Review | {{verdict and residual risks}} | | |
+| 10 | Open Issues and Decisions Register | {{current dispositions}} | | |
+| 11 | Diagram Catalogue and traceability | {{approved views and trace table}} | | |
 
 ## 3. Diagrams
 
 | Catalogue entry and approved revision | Editable source location | Available render and format | Verification evidence | Dependent tasks |
 |---|---|---|---|---|
-| {{ID, title and revision}} | {{canonical .mmd file or document block}} | {{permitted reference at the same revision, or unavailable}} | {{syntax, render, readability and meaning checks}} | {{task IDs and related schema or contract}} |
+| {{ID, title and revision}} | {{canonical .mmd file or document block}} | {{render file at the same revision, or unavailable}} | {{syntax, render, readability and meaning checks}} | {{task IDs and related schema or contract}} |
 
 ## 4. Acceptance and Dependencies
 
@@ -59,21 +51,12 @@
 
 ## 6. Open Issues
 
-> *Instruction to be removed: Non-blocking Q-IDs only. Flag any change that invalidates the handoff.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+> *Instruction to be removed: Copy the [Open Issues block](_common/open-issues.md) here in full.*
 
 ## 7. Contributors
 
-| Role | Name, role and organisation |
-|---|---|
-| Responsible for Solution Design | {{name, or Unknown}} |
-| Receiving engineering team | {{team and roles}} |
+> *Instruction to be removed: Copy the [Contributors block](_common/contributors.md) here in full.*
 
 ## 8. Revision History
 
-| Date | Version | Description | Review and approval | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{reviewer, findings and disposition, or pending}} | {{name or agent}} |
+> *Instruction to be removed: Copy the default variant of the [Revision History block](_common/revision-history.md) here in full.*

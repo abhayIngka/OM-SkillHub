@@ -1,26 +1,16 @@
 # Data Dictionary - {{domain and schema revision}}
 
-> *Instruction to be removed: Define each field once, using the Ingka data contract attribute keys and business glossary roles. Data domains are Customer, People, Finance, Vendor, Location, Product, Fulfilment & Inventory, Technology and Sustainability. Distinguish an absent field, an explicit null, an empty value and a default. Do not derive business meaning from a column name. Completion check: each relevant payload and persisted field has an evidenced definition, owner and lineage or a linked blocker, and names, constraints and lifecycle rules agree across contracts, ER and storage.*
+> *Instruction to be removed: Ingka Business Glossary (DAtaarch 1353801042) and data contract attribute keys; rules and completion check in [09 Contracts](../references/09-api-data-contracts.md).*
 
-| Field | Value |
-|---|---|
-| Status | {{Draft, Reviewed or Stale}} |
-| Version | {{dictionary revision}} |
-| Owner | {{data owner or steward, or Unknown}} |
-| Reference | {{Jira key or source ID}} |
-| Sources | {{business definitions, data model, contracts, migrations and controls with revisions}} |
-| Related artefacts | {{ER and lineage diagram IDs, data model and contract revisions}} |
-| Assumptions | {{unverified claims and Q-IDs}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Next action | {{next field or compatibility decision}} |
+> *Instruction to be removed: Copy the [document control](_common/document-control.md) block. Add **Related artefacts** (ER and lineage diagram IDs, data model and contract revisions).*
 
 ## 1. Business Terms
 
-> *Instruction to be removed: Term status follows the glossary record. A glossary approval does not validate the technical mapping.*
+> *Instruction to be removed: Term status follows the Ingka Business Glossary record: Approved, Rejected, Archived or Pending Assignment. Data domain is one of the nine Level 1 Data Domains: Customer, People, Finance, Vendor, Location, Product, Fulfilment & Inventory, Technology, Sustainability. Owner and steward are the Ingka Business Owner and Ingka Business Steward. A glossary approval does not validate the technical mapping.*
 
 | Business term | Definition | Data domain and glossary | Business owner | Business steward | Term status and source |
 |---|---|---|---|---|---|
-| {{term}} | {{authoritative definition}} | {{domain and glossary name}} | {{owner, or ownership gap}} | {{steward, or Unknown}} | {{status, revision, or Q-ID}} |
+| {{term}} | {{authoritative definition}} | {{Level 1 Data Domain and glossary name}} | {{Ingka Business Owner, or ownership gap}} | {{Ingka Business Steward, or Unknown}} | {{Approved, Rejected, Archived or Pending Assignment; revision, or Q-ID}} |
 
 ## 2. Attribute Definitions
 
@@ -48,21 +38,12 @@
 
 ## 6. Open Issues
 
-> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+> *Instruction to be removed: Copy the [Open Issues block](_common/open-issues.md) here in full.*
 
 ## 7. Contributors
 
-| Role | Name, role and organisation |
-|---|---|
-| Responsible | {{data architect or steward, or Unknown}} |
-| Contributors | {{data owners and engineers consulted}} |
+> *Instruction to be removed: Copy the [Contributors block](_common/contributors.md) here in full.*
 
 ## 8. Revision History
 
-| Date | Version | Description | Review and approval | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{reviewer, evidence and outstanding rechecks, or pending}} | {{name or agent}} |
+> *Instruction to be removed: Copy the default variant of the [Revision History block](_common/revision-history.md) here in full.*

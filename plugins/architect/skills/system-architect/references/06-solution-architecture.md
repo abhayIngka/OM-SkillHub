@@ -20,8 +20,8 @@ Apply [discovery](discovery.md) to the business boundary, approved options, owne
 1. State intent, exclusions and constraints. Explain the design in a short narrative from an actor's request to a durable outcome. Distinguish existing from proposed components.
 2. Identify actors, external systems, trust and failure boundaries. Trace interactions by direction, data, known protocol and confirmed delivery mode. Do not infer delivery guarantees from arrows.
 3. For each component, show responsibility, owner if known, authoritative data, permitted writers and interfaces. Explain why a separate component is needed. Reuse a simpler boundary if it works.
-4. Map logical containers to evidenced deployment units. Describe confirmed redundancy, capacity, dependency loss, degraded behavior, restoration, monitoring, alerting, migration, rollout and rollback. Explain local development and diagnosis. Register missing arrangements.
-5. Trace each significant choice to an NFR or FR, the mechanism and its verification. Reconcile diagram labels with the text. Review the draft with the user, revise it, and identify significant choices for ADRs.
+4. Map logical containers to evidenced deployment units. Describe confirmed redundancy, capacity, dependency loss, degraded behavior, restoration, monitoring, alerting, migration, rollout and rollback. For each critical dependency give the SLI, the SLO with its NFR ID, the alert and the dashboard (BYT areas 5 and 7). Describe cost drivers, an estimate with units and period and how cost scales with load (BYT area 10), backed by a design goal with a measurement. Explain local development and diagnosis. Register missing arrangements.
+5. Trace each significant choice to an NFR or FR, the mechanism and its verification. Give the Design Justification one row per applicable BYT NFR area, checked against the [NFR area checklist](nfr-area-checklist.md). For each solution design decision, state the simpler alternative that was rejected and why. Reference the Ingka integration patterns and API styles first under Architecture Guidance, using the [pattern list](cloud-patterns.md). Reconcile diagram labels with the text. Review the draft with the user, revise it, and identify significant choices for ADRs. Close with Conclusions & Recommendations: key conclusions, next steps and what to revisit as the system grows.
 
 ## Diagrams and schemas to create or update
 
@@ -43,6 +43,8 @@ Trace a critical outcome across all levels. Check that each deployment unit maps
 ## Exit criteria
 
 The required views and their check records agree, quality claims have tests, and significant choices are identified for review. Blocked boundaries remain visible in the register and cannot be finalized.
+
+**Template rules and completion check:** use official SMC names, label a logical model not aligned with the AALM as conceptual, and refer to every view by catalogue ID and revision. The required views have checks against their exact revisions, names and flows agree, logical and runtime boundaries are distinct, every choice traces to evidence, and remaining risks and the early review state are visible.
 
 **Blocked path:** Hold disputed boundaries for evidence or a user choice. Never proceed to detailed design on an unreviewed HLD.
 

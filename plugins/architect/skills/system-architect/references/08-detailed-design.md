@@ -23,6 +23,7 @@ Run [discovery](discovery.md) against reviewed boundaries and decisions, existin
 3. Document supported concurrency, ordering, duplicate, timeout and ambiguous-outcome rules. Cite idempotency scope, retry limits, backoff, compensation or reconciliation and terminal handling. Stop an unresolved branch rather than selecting a retry policy.
 4. Trace what the caller sees, what persists and how the confirmed recovery avoids duplicate effects. For a failure-only edit leave unrelated paths intact.
 5. Identify diagnostic events, correlation fields, redaction, metrics, alerts and operator actions. Map each invariant, quality budget and recovery path to an observable check. Reconcile names and states with the HLD and contracts.
+6. Fill the Infrastructure, Data, Development, Operation and Security sections as tables, one row per IIARCH perspective question (HLD Template, IIARCH 942586222): geography, network, resources, environments, size, scaling and IaC; each entity's owner, operators, storage, retention, PII class, backup and audit proof; repository, isolation from production data, promotion, build, tests and feature flags; incident recovery, user requests, service and data-quality degradation, alerts, on-call, deployment and rollback; application and user access, static and dynamic protection, and a vault reference for each secret.
 
 ## Diagrams and schemas to create or update
 
@@ -39,6 +40,8 @@ Reconcile each message with its operation, permissions, state change and durable
 ## Exit criteria
 
 Each applicable view has a recorded action and checks. Both flows reconcile with transaction and state rules. A reviewer can predict each durable effect, response and recovery check; unresolved behavior blocks that section.
+
+**Template rules and completion check:** the LLD holds technology-specific detail for people working hands-on with the system and always refers to the HLD. Keep secrets in vaults and record only their reference. Success and partial-failure sequences agree with the component, activity and state views and the contracts, every partial effect has a recovery path and every invariant has a check.
 
 **Blocked path:** With a missing or stale early Pass, stop design work and request that review. If detail changes a significant choice, return to [ADRs](07-architecture-decisions.md) and renew affected reviews.
 

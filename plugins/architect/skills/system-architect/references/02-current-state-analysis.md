@@ -20,7 +20,7 @@ Use [discovery](discovery.md) on the relevant repository revision, entry points,
 1. Select a representative journey and its failure case. Locate the actual trigger: a route, user action, job or message. Record what was inspected.
 2. Follow it through validation and authorization, services, reads and writes, transaction boundaries, integrations and the response. Identify the source of truth, callers, data owners and deployment dependencies where known.
 3. Find tests for that path. Connect assertions to behavior, including timeout or partial failure. Distinguish reading a test from seeing it pass.
-4. Compare observed behavior with documentation, accepted ADRs and required outcomes. Mark conflicting evidence and gaps in the [trace](definitions.md). If a new requirement conflicts with an accepted ADR, flag the affected path and propose [a successor](07-architecture-decisions.md), not an edit to history.
+4. Compare observed behavior with documentation, accepted ADRs and required outcomes, and IaC with the live environment. Mark conflicting evidence and gaps in the [trace](definitions.md); record tech debt and concerns with `[TODO]` or `[ASK USER]` markers that each get a register Q-ID, and list every evidence source inspected. If a new requirement conflicts with an accepted ADR, flag the affected path and propose [a successor](07-architecture-decisions.md), not an edit to history.
 5. For confirmed greenfield work, state what does not exist. Map only evidenced external producers, consumers, identity, data and hosting constraints. Register unconfirmed dependencies.
 
 ## Diagrams and schemas to create or update
@@ -38,6 +38,8 @@ Reconcile the sequence against actual calls and tests, the deployment against co
 ## Exit criteria
 
 Each hop, dependency, test and view has a source or explicit gap. The as-is baseline stays distinct from approved future changes. Greenfield analysis identifies only confirmed integration context.
+
+**Template rules and completion check:** describe only what is observed today and never draw a proposed element as current. For a solution scope across several systems, add the Solution Dependency Overview's System Landscape view and Software Capabilities table. A reader can retrace the journey, compare each view with its evidence and tell confirmed greenfield absences from inaccessible sources.
 
 **Blocked path:** Missing access is not proof of greenfield status. Name the unreadable boundary, request the smallest missing source and stop claims about that hop.
 

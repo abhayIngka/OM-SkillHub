@@ -40,6 +40,8 @@ Walk the workflow against the source journeys. Check that every branch has a doc
 
 Every in-scope requirement is accounted for, each critical journey has a check or a gap, and the workflow and boundary have a recorded disposition. Return findings even if downstream design is blocked.
 
+**Template completion check:** every requirement maps to a use case and an acceptance check or a named gap, and disputed business choices remain with the Product Owner.
+
 **Blocked path:** If scope or the authoritative revision is unknown, request the governing decision. Hold dependent choices and return only supported findings.
 
 **Next:** In a full workflow, [analyze current state](02-current-state-analysis.md). Otherwise return the review.

@@ -1,18 +1,8 @@
 # System Context Overview - {{system name}}
 
-> *Instruction to be removed: Describe the system as it is observed today, following the Ingka System Context Overview. For a journey across several systems, use the same sections as a Solution Dependency Overview. Never draw proposed elements as current. Replace every placeholder with evidence, `Not applicable` with evidence, or `Unknown (Q-ID)`. Completion check: a reader can retrace the journey, compare each view with its evidence and distinguish confirmed greenfield absences from inaccessible sources.*
+> *Instruction to be removed: Ingka System Context Overview (EARCH 817052926), as observed today; for a solution scope add the Solution Dependency Overview parts (EARCH 817063697). Rules and completion check in [02 Current state](../references/02-current-state-analysis.md).*
 
-| Field | Value |
-|---|---|
-| Status | {{Draft, Reviewed or Stale}} |
-| Version | {{document revision}} |
-| Owner | {{responsible role, or Unknown}} |
-| Reference | {{Jira key or source ID}} |
-| Sources | {{repository revision, documents, environment and access limits}} |
-| Context | {{greenfield, extension, replacement, migration, or Unknown (Q-ID)}} |
-| Assumptions | {{unverified dependency claims and Q-IDs}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Next action | {{next hop or integration to confirm}} |
+> *Instruction to be removed: Copy the [document control](_common/document-control.md) block. Add **Context**: greenfield, extension, replacement, migration, or Unknown (Q-ID).*
 
 ## 1. Background
 
@@ -22,87 +12,104 @@
 
 ## 2. System Name
 
-> *Instruction to be removed: Use official names from the System Master Catalog (SMC). Record Unknown (Q-ID) instead of inventing a name.*
+> *Instruction to be removed: Official System Master Catalog (SMC) names only; write Unknown (Q-ID) instead of inventing one.*
 
-| SMC attribute | Value | Motivation / comment |
+| SMC Attribute | Value | Motivation / Comment |
 |---|---|---|
 | System Master Name | {{official name}} | {{source}} |
-| Full Name | {{full name}} | {{source}} |
-| Nickname description | {{aliases used by teams}} | {{source}} |
+| Full Name | | |
+| Nickname Description | | |
 
 ## 3. System Capabilities
 
 ### 3.1 System Context Diagram
 
-> *Instruction to be removed: Use C4 System Context, or a System Landscape for several systems. Include a legend. Record views in the diagram catalogue; do not copy their source here.*
+> *Instruction to be removed: C4 System Context (Alt 1) or Ingka EA notation (Alt 2), or a System Landscape for several systems, with a legend. Record views in the [catalogue](diagram-catalogue-template.md); do not copy their source here.*
 
 | View | Diagram ID and revision | Observed source and environment | Difference from approved future state | Gap |
 |---|---|---|---|---|
-| {{C4 System Context, Container, Deployment, Integration, Sequence or ER}} | {{catalogue entry}} | {{path, configuration or document section}} | {{decision and affected element, or none}} | {{Q-ID and blocked change}} |
+| {{view type}} | {{catalogue entry}} | {{path, configuration or section}} | {{decision and element, or none}} | {{Q-ID}} |
 
 **Diagram key messages:** {{what a reader must notice}}.
 
-### 3.2 System Sequence (Observed Path)
+### 3.2 References to System Sequence Diagrams
 
-> *Instruction to be removed: One row per hop from entry through services, storage and integrations to the response. For greenfield, describe the integration context instead.*
+> *Instruction to be removed: Link each sequence view, then trace the observed path, one row per hop from entry to response; for greenfield describe the integration context instead.*
+
+- **Sequence diagrams:** {{use case or scenario: diagram ID and revision}}.
 
 | Order | Caller to receiver | Input and effect | Data and transaction boundary | Failure behaviour | Evidence | Test and assertion |
 |---|---|---|---|---|---|---|
-| {{n}} | {{route or event to handler}} | {{validated input and result}} | {{read/write and authority}} | {{propagation or retry}} | {{path:symbol or document section}} | {{test name and what it checks; not an assumed pass}} |
+| {{n}} | {{route or event to handler}} | {{input and result}} | {{read/write and authority}} | {{propagation or retry}} | {{path:symbol or section}} | {{test name and what it checks}} |
 
 ### 3.3 Enterprise Architecture Context
 
-- **Logical components:** {{Architecture Area Logical Model (AALM) components the system implements, with evidence, or Unknown (Q-ID)}}.
+- **Logical components:** {{Architecture Area Logical Model (AALM) components implemented, with evidence, or Unknown (Q-ID)}}.
 - **Business capabilities:** {{capabilities supported and source}}.
+
+### 3.4 Software Capabilities
+
+> *Instruction to be removed: Solution scope only (Solution Dependency Overview, EARCH 817063697); otherwise write Not applicable.*
+
+| System | Software Capability | Description | Comment |
+|---|---|---|---|
+| {{SMC name}} | {{capability name}} | {{capability description}} | {{usage, technology or roadmap}} |
 
 ## 4. System Integrations
 
-> *Instruction to be removed: API style is Web API, Event API or Data Access API. Integration pattern is Request-Reply, Data Replication, Messaging, Pub-Sub, Modular Frontend, Media Streaming or Other. UI architecture pattern is Modular Frontend or Standalone Application.*
+> *Instruction to be removed: API Style is Web API, Event API or Data Access API. Integration Pattern is Request-Reply, Data Replication, Messaging, Pub-Sub, Modular Frontend, Media Streaming or Other. UI Architecture Pattern is Modular Frontend or Standalone Application. Status / Comment holds prod, dev or prospect, the comment and its evidence source.*
 
 ### 4.1 System Integration based on API
 
-| Capability dependency | API provider system | API consumer system | API name | API style | Integration pattern | Status / comment | Evidence |
-|---|---|---|---|---|---|---|---|
-| {{dependency name}} | {{SMC name}} | {{SMC name}} | {{API name and version}} | {{style}} | {{pattern}} | {{prod, dev or prospect; usage comment}} | {{source and revision}} |
+| Capability Dependency | API Provider System | API Consumer System | API Name | API Style | Integration Pattern | Status / Comment |
+|---|---|---|---|---|---|---|
+| {{dependency name}} | {{SMC name}} | {{SMC name}} | {{API name and version}} | {{style}} | {{pattern}} | {{status; comment; evidence}} |
 
 ### 4.2 System Integration based on UI
 
-| Capability dependency | UI provider system | UI consumer system | UI name | UI architecture pattern | UI integration method | Status / comment |
+| Capability Dependency | UI Provider System | UI Consumer System | UI Name | UI Architecture Pattern | UI Integration Method | Status / Comment |
 |---|---|---|---|---|---|---|
-| {{dependency name}} | {{SMC name}} | {{SMC name}} | {{UI name}} | {{pattern}} | {{deep link, embed or launch}} | {{status and evidence}} |
+| {{dependency name}} | {{SMC name}} | {{SMC name}} | {{UI name}} | {{pattern}} | {{deep link, embed or launch}} | {{status; evidence}} |
+
+### 4.3 Reference to System Integration Diagrams
+
+- {{use case or scenario: diagram ID and revision}}.
+
+### 4.4 Enterprise Architecture Context
+
+- {{integrations in the Architecture Area logical model and Business APIs, with evidence, or Unknown (Q-ID)}}.
 
 ## 5. Dependencies, Data and Gaps
 
+> *Instruction to be removed: Mark each gap `[TODO]` (evidence still to collect) or `[ASK USER]` (needs an answer); every marker gets a register Q-ID.*
+
 | System or dataset | Owner and trust boundary | Dependency or constraint | Observed vs required | Action and evidence needed |
 |---|---|---|---|---|
-| {{external service or store}} | {{confirmed owner, or Unknown}} | {{version, quota or coupling}} | {{gap and IDs}} | {{reuse, change or confirm}} |
+| {{external service or store}} | {{owner, or Unknown}} | {{version, quota or coupling}} | {{gap and IDs}} | {{reuse, change or confirm}} |
 
-- **Schema baseline:** {{current keys, uniqueness and nullability; cite both revisions where the ER view and schema disagree}}.
+- **Evidence checklist:** {{repositories, IaC, runbooks, dashboards, SMC entries and interviews: each inspected, unavailable or not applicable}}.
+- **Documentation versus reality:** {{documented behaviour that differs from what was observed, citing both}}.
+- **IaC versus live environment:** {{drift between declared and deployed configuration, by environment}}.
+- **Tech debt and concerns:** {{item, impact and Q-ID}}.
+- **Schema baseline:** {{keys, uniqueness and nullability; cite both revisions where the ER view and schema disagree}}.
 - **Decision conflicts:** {{accepted ADR, contrary evidence, affected path and authority required}}.
 
 ## 6. Additional Documentation References
 
-| # | Item | Description | Reference and revision | Remark |
+> *Instruction to be removed: List every evidence source inspected, including repositories, IaC, runbooks, dashboards, SMC entries and interview notes.*
+
+| # | Item | Description | Link | Remark |
 |---|---|---|---|---|
-| {{1}} | {{internal structure, design patterns, technology decisions or data model view}} | {{what it covers}} | {{document title, path or ID and revision}} | {{currency or access limit}} |
+| {{1}} | {{internal structure, design patterns, technology decisions or data model view}} | {{what it covers}} | {{plain-text ID, title, path and revision}} | {{currency or access limit}} |
 
 ## 7. Open Issues
 
-> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+> *Instruction to be removed: Copy the [Open Issues block](_common/open-issues.md) here in full.*
 
 ## 8. Contributors
 
-| Role | Name, role and organisation |
-|---|---|
-| Responsible | {{accountable architect, or Unknown}} |
-| Contributors | {{engineers and system owners consulted}} |
+> *Instruction to be removed: Copy the [Contributors block](_common/contributors.md) here in full.*
 
 ## 9. Revision History
 
-| Date | Version | Description | Review and approval | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{reviewer, outcome and disposition, or pending}} | {{name or agent}} |
+> *Instruction to be removed: Copy the default variant of the [Revision History block](_common/revision-history.md) here in full.*

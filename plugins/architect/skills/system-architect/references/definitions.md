@@ -13,7 +13,7 @@ The product requirements document (PRD) defines scope. A functional requirement 
 
 Never invent systems, relationships, fields, cardinalities, targets, approvals, measurements, tools, prices, owners or dates. An assumption in a source is a claim to verify, not a design input. Use `Not applicable` only with positive evidence of exclusion. A test definition is not a test result. A deployment diagram is not proof of deployment. Use synthetic examples, not secrets or personal data.
 
-Keep supplied IDs. For unnumbered text use a stable local anchor such as `local:journey-1` with the source section; don't assign official PRD IDs. Keep one traceability table in the working output. Start it at the first relevant step, extend it as decisions settle and link to it from later outputs. For focused work include the affected rows; in review return proposed corrections separately.
+Keep supplied IDs. For unnumbered text use a stable local anchor such as `local:journey-1` with the source section; don't assign official PRD IDs. Keep **one** project trace table in the working output. Start it at the first relevant step, extend it as decisions settle and link to it from later outputs. Other outputs list only their **affected trace rows** (added, changed or gap) and link to the project trace table; never copy the table into them. In review mode return the affected rows as proposed corrections.
 
 | Requirement/NFR | Question or decision | ADR | Diagram ID and revision | Component | API/event | Entity or schema | Verification | Gap |
 |---|---|---|---|---|---|---|---|---|
@@ -23,16 +23,29 @@ Use one row per distinct path. Trace backwards too: identify components, views, 
 
 ## Decisions and change
 
-An architectural decision is significant if reversal is costly or it changes shared interfaces, ownership, trust, deployment or a quality guarantee. Routine implementation details stay with Engineering.
+A decision is **significant**, and needs an ADR, if it affects structure, an NFR, dependencies, an interface or construction technique, or if reversal is costly because it changes shared interfaces, ownership, trust, deployment or a quality guarantee. Routine implementation details stay with Engineering. The [ADR stage](07-architecture-decisions.md) chooses the Ingka ADR format.
 
-| ADR status | Rule |
+### ADR status
+
+ADR status has two layers. Keep them separate, and record the user's approach choice apart from both.
+
+**Ingka Status field.** Write only these values into the Status field of either Ingka ADR format: `Early-stage`, `In progress`, `Decision ready`, `Decision pending`, `Conditionally Approved`, `Approved`, `REJECTED`. A new ADR, including a possible replacement, starts at `Early-stage`. `Approved` and `REJECTED` require an explicit decision by the approval body on this ADR revision; cite it in the Journal. Never write `Superseded` or `Deprecated` into the Status field.
+
+**Lifecycle status.** Use it only in the register and in reporting. It follows the Ingka Architecture Note lifecycle:
+
+| Ingka status | Lifecycle status |
 |---|---|
-| Proposed | Default for a new decision, including a possible replacement. Record the user's approach choice separately. |
-| Accepted | Requires an explicit decision by the authorized decision maker on this ADR revision. Cite it. |
-| Rejected | Keep the reason and evidence; do not reuse the ID. |
-| Superseded | An accepted successor now governs. Link both IDs and retain the original rationale. |
+| Early-stage, In progress, Decision ready, Decision pending, Conditionally Approved | Proposed |
+| Approved (cited decision by the approval body) | Accepted |
+| REJECTED | Rejected |
+| Approved, and an accepted successor lists it under Superseded Decisions | Superseded |
+| Approved, and the approval body retired it with no successor | Deprecated |
 
-Follow the [pre-edit impact check](discovery.md) before any revision. A material change invalidates affected reviews and approvals. Mark dependent outputs stale in the impact list; do not carry approval to a different revision. Preserve unaffected decisions and manual edits. Never overwrite an accepted ADR; propose a successor. A changed publishing preview always requires new consent under [Confluence publishing](confluence-publishing.md).
+Keep a rejected ADR's reason and evidence; never reuse its ID.
+
+**Supersession.** Never overwrite an accepted ADR; propose a successor that lists the predecessor under `Superseded Decisions`. The predecessor governs until the successor is `Approved`. Then add an additive Journal entry to the predecessor, "Superseded by <ID> on <date>", without changing its Status field or rationale, and record the lifecycle change in the register. Publishing that entry is a separate update under [Confluence publishing](confluence-publishing.md).
+
+Follow the [pre-edit impact check](discovery.md) before any revision. A material change invalidates affected reviews and approvals. Mark dependent outputs stale in the impact list; do not carry approval to a different revision. Preserve unaffected decisions and manual edits. A changed publishing preview always requires new consent under [Confluence publishing](confluence-publishing.md).
 
 ## Review and readiness
 

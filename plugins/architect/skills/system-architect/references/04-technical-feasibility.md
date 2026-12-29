@@ -39,6 +39,8 @@ Recalculate comparisons from cited inputs. Check that the experiment distinguish
 
 Every critical dependency has a supported path or a registered uncertainty and test. The verdict and the disposition of each candidate flow follow from evidence.
 
+**Template completion check:** the verdict follows from evidence, options stay distinct from target views, and each decisive uncertainty has a bounded experiment or an explicit blocker.
+
 **Blocked path:** If no path satisfies a hard limit, explain the conflict and route any scope change to the Product Owner. Do not relax the limit yourself.
 
 **Next:** In a full workflow, [compare viable technologies](05-technology-evaluation.md) only within the feasible envelope.

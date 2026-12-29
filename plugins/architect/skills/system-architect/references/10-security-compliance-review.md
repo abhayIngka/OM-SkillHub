@@ -23,6 +23,8 @@ Follow [discovery](discovery.md) for applicable control texts, data classificati
 3. Map each applicable organizational control to its source, affected components and supporting evidence. Separate designed controls from observed implementation and verified operation. Mark unconfirmed obligations Unknown.
 4. Record missing evidence and gaps, their impact, severity, proposed remediation, accountable party if confirmed, residual risk and the check needed to close each gap.
 5. Reconcile controls with failure handling, availability, retention, recovery and migration. Escalate conflicting obligations to the appropriate authority rather than inventing an exception.
+6. Model threats with the Ingka Threat Modeling structure (SSEC 346917992) as the template's Threat Model section prescribes: every [SSEC baseline row](threat-model-baseline.md) marked relevant or not, then the digital-product-specific threats, with a trust-boundary diagram drawn as a Software Data Flow view. STRIDE may serve only as an optional completeness cross-check here; never use it as a template category or column.
+7. Confirm which privacy assessments apply (OneTrust Privacy Assessment Templates, PRIVOPS 494522948; the DPIA is part of PbD from 2026-04-13) and record the authority for each applicability decision.
 
 ## Diagrams and schemas to create or update
 
@@ -39,6 +41,8 @@ Check that data classifications follow copies and transformations, actors have c
 ## Exit criteria
 
 Sensitive flows, control locations and obligations have evidence or explicit gaps, and each remediation has a verification method. This is a design assessment, not a compliance certificate.
+
+**Template rules and completion check:** explain why a control does not apply instead of dropping it. Each sensitive flow maps to applicable obligations, evidence or a stated gap, and every material remediation has a recheck.
 
 **Blocked path:** If a required policy is unavailable, request the source and withhold the affected conclusion. Do not infer a policy, exemption or compliance from absence of evidence.
 

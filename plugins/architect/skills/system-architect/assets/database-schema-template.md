@@ -1,19 +1,8 @@
 # Data Model - {{data boundary}}
 
-> *Instruction to be removed: Follow the Ingka data modelling levels. The conceptual model defines WHAT the data means, the logical model defines the structure regardless of technology, and the physical model defines HOW a confirmed engine stores it. If the engine and version are undecided, mark the physical model Blocked with the Q-ID. Never infer a relationship, cardinality or nullable key. Never execute DDL or migrations. Completion check: logical rules reconcile with the ER view, dictionary and contracts; the physical model is evidenced; migration, retention and recovery impacts are explicit.*
+> *Instruction to be removed: Ingka data modelling levels (DAtaarch 533620913); rules and completion check in [09 Contracts](../references/09-api-data-contracts.md).*
 
-| Field | Value |
-|---|---|
-| Status | {{Draft, Reviewed or Stale; blocked sections}} |
-| Version | {{model revision}} |
-| Owner | {{data owner or responsible architect, or Unknown}} |
-| Reference | {{Jira key or source ID}} |
-| Sources | {{business rules, ADRs, baseline migrations, existing schema and contracts with revisions}} |
-| Storage decision | {{confirmed storage model, engine, version and authority, or Unknown (Q-ID)}} |
-| Related artefacts | {{logical ER diagram ID and revision, data dictionary revision, contract IDs}} |
-| Assumptions | {{unverified claims and Q-IDs}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Next action | {{first missing decision or check}} |
+> *Instruction to be removed: Copy the [document control](_common/document-control.md) block. Add **Storage decision** (storage model, engine, version and authority, or Unknown (Q-ID)) and **Related artefacts** (ER diagram ID and revision, dictionary revision, contract IDs).*
 
 ## 1. Conceptual Data Model
 
@@ -57,6 +46,8 @@
 
 ### 3.3 Dimensional (Analytical Use Only)
 
+> *Instruction to be removed: Dimensional model (Ingka Data Modeling Guidelines): Not applicable unless there is an analytical use case.*
+
 | Fact or dimension | Grain | Keys | Measures or attributes | Source |
 |---|---|---|---|---|
 | {{name}} | {{what one row represents}} | {{surrogate and business keys}} | {{list}} | {{logical entity}} |
@@ -69,21 +60,12 @@
 
 ## 5. Open Issues
 
-> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+> *Instruction to be removed: Copy the [Open Issues block](_common/open-issues.md) here in full.*
 
 ## 6. Contributors
 
-| Role | Name, role and organisation |
-|---|---|
-| Responsible | {{data architect or engineer, or Unknown}} |
-| Contributors | {{data owners and engineers consulted}} |
+> *Instruction to be removed: Copy the [Contributors block](_common/contributors.md) here in full.*
 
 ## 7. Revision History
 
-| Date | Version | Description | Review and approval | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{model, ER and contract revisions compared; reviewer and findings, or pending}} | {{name or agent}} |
+> *Instruction to be removed: Copy the default variant of the [Revision History block](_common/revision-history.md) here in full.*

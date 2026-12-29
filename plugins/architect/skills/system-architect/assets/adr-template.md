@@ -1,106 +1,53 @@
-# {{ADR ID}} {{ADR title}}
+# {{ID}} {{ADR Title}}
 
-> *Instruction to be removed: Follow the Ingka ADR Template v1.2. Use one ADR per significant decision. Keep an existing ID. For a new ID use the assigned forum scope (ADR-EA-{{forum}}-NNN) or solution scope (ADR-{{domain}}-{{scope}}-NNN); never invent an allocation. Write the title as the decision in active language. Status mapping: Early-stage, In progress, Decision ready, Decision pending and Conditionally Approved mean Proposed; Approved means Accepted and requires a cited decision by the approval body; REJECTED means Rejected. Never overwrite an accepted ADR: propose a successor and record Superseded Decisions. Completion check: one decision with alternatives, linked revisions, consequences and a revising moment, with status evidenced.*
+> *Instruction to be removed: EA ADR in the Ingka ADR Template v1.2 format (EARCH 1038583217), for the Data & Tech Council or an L2 Architecture Forum. Choose the format, ID and content with [07 Architecture decisions](../references/07-architecture-decisions.md); Status follows the [two-layer status model](../references/definitions.md#adr-status). Keep the Field Name and Field Explanation columns exactly as written; fill only ADR Specific Content.*
+>
+> *Instruction to be removed: Forum variant: if the forum keeps its own copy of this template, follow that copy's fields instead. The OMM copy, for example, has no `Jira Reference` and replaces `Addendum` with `Addendum - Open Points` (`Open Points | Owner | Priority`) and `Addendum - Risks` (`Risks | Owner | Likeliness`).*
 
-## Overview
+| **Overview** | | |
+|---|---|---|
+| Field Name | ADR Specific Content | Field Explanation |
+| Status* | {{Ingka Status value; Early-stage for a new ADR}} | Here's an example you can use as a guide.<br>*Characteristics — Status*<br>The ADR is new and work is yet to start. — Early-stage<br>The ADR is being worked on but not yet ready for decision. — In progress<br>The ADR is ready for decision by a decision-making body. — Decision ready<br>A decision by a decision-making body is pending. — Decision pending<br>The ADR has been approved by a decision-making body, provided that a specific condition is met. — Conditionally Approved<br>The ADR has been approved by a decision-making body. — Approved<br>The ADR has been rejected by a decision-making body. — REJECTED |
+| Decision Summary* | {{about 60 words once Approved or REJECTED; otherwise Pending decision}} | A summary of the decision is expected to be filled in once it has been approved or rejected. |
+| Jira Reference | {{Jira key, or None}} | Attach any references to Jira. |
+| Impact Rating* | {{high, medium or low, with reason}} | Here's an example you can use as a guide.<br>*Characteristics — Impact Rating*<br>The decision will have a material impact on the customer experience OR will significantly impact the roadmap OR will adversely disrupt an internal business process. OR could have an impact on org design or roles & responsibilities. — high<br>The decision will involve a less than material change to customer experience OR will impact the roadmap OR will impact an existing internal business process — medium<br>All other decisions — low |
+| Digital Domain* | {{one dropdown value of the forum's template, or Unknown (Q-ID)}} | The digital domain will decide which enterprise architect the ADR is routed to. |
+| Driver* | {{person, or Unknown (Q-ID)}} | The person responsible for corralling stakeholders, collating all the necessary information, determining the scope of the decision, and getting a decision made by the agreed date. |
+| Approval Body* | {{exact name from the list, or Unknown (Q-ID)}} | Specify whether the decision is to be taken in the Data & Tech Council or any of the Retail Area/Non-Retail Area Architecture Forums (L2). Please copy and use the exact naming convention below.<br>*Name*<br>Data & Tech Council<br>Omni Meeting Points Architecture Forum<br>Fulfilment & Core Services Architecture Forum<br>Growth & Marketing Architecture Forum<br>New Business & Expansion Architecture Forum<br>Tech Enablement Architecture Forum<br>Business Support Architecture Forum<br>People Architecture Forum<br>Data Architecture Forum |
+| Contributor | {{names and roles}} | People who have subject-area knowledge and can make recommendations. For instance, engineering managers, D&A leaders or tech leaders. |
+| Informed | {{names or groups}} | People whose work may be affected by the decision, and should be informed once it’s been made. |
 
-| Field name | ADR-specific content |
+| **Decision Execution & Compliance** | | |
+|---|---|---|
+| Field Name | ADR Specific Content | Field Explanation |
+| Decision Compliance Status* | {{Pending decision; once Approved: Red, Amber or Green with evidence}} | [Red] / [Yellow] / [Green] RAG (Red, Amber, Green) status is used to track the progress of a decision in terms of its enforcement and overall compliance. |
+| Last Updated* | {{YYYY-MM-DD}} | The date for when the decision compliance status was last updated. |
+| Decision Execution Mechanism* | {{communication, process or technical mechanism}} | Describe how this decision will be implemented in practice. Outline the communication/change plan, processes, or technical mechanisms that will be put in place to execute the decision & help ensure decision compliance. |
+| Decision Enforcement Expectation* | {{how strictly it applies and how compliance is followed up}} | Define how strictly this decision must be followed and any measures that will be be in place to follow up on decision compliance. |
+
+| **Content** | | |
+|---|---|---|
+| Field Name | ADR Specific Content | Field Explanation |
+| ID* | {{ADR-EA-<forum abbreviation>-<sequence> allocated by the forum}} | An unique identifier to distinguish each ADR, which should also be included in the title of the Confluence page. The format should be "ADR-EA-[Council or forum abbreviation]-[3 digit sequence]. Please use the following abbreviations: DTC, OMPAF, FCSAF, GMAF, NBEAF, TEAF, BSAF, PAF, and DAF.<br>*For example: ADR-EA-DTC-001 for the first decision in the Data & Tech Council.* |
+| ADR Title* | {{what will be done}} | A concise statement that clearly describes the decision proposed. Focus on what is being implemented rather than what is being prohibited.<br>*For example: "We will use a custom Kafka cluster deployed on GCP IaaS layer" is a decision, while "We will not use PubSub" is not.* |
+| Subject Area* | {{category}} | The wider category to which the decision belongs.<br>*For example: Architecture, Connectivity, Operations, Solution Design, Integration, Decoupling, Interfaces, etc.* |
+| Decision Proposal* | {{WHAT is decided, in detail}} | A detailed explanation of the proposed decision, covering the finer details and specifics. This section should focus on WHAT the decision is, providing a deeper understanding of the choice being made. The title and decision proposal should be distinct, with the title summarizing the decision and the decision proposal providing further context and details. |
+| Problem Description* | {{key question, about 80 words}} | The key question that this decision aims to address. For example: "How should technical components communicate with each other?" |
+| Rationale* | {{WHY, at most 6 bullets}} | The key factors, reasoning, and justification behind the decision. This section explains WHY the decision was proposed. |
+| Assumptions | **Assumptions:**<br>{{unproven premises and Q-IDs}}<br>**Constraints:**<br>{{constraints that cannot be traded away}} | List any assumptions made during the decision-making process, especially when all factors were not fully clear. Decisions often require moving forward without complete information, so these assumptions provide context. If these assumptions change in the future, it may be necessary to revisit and reevaluate the decision. |
+| Motivation | {{why the decision is needed now}} | Explain why this decision is NEEDED, providing background and context to the problem being addressed.<br>*For example: "If technical components are physically separated, they must be integrated to achieve the end-to-end goal."* |
+| Decision Options | **All options is to support:**<br>{{shared requirements}}<br>**Option 0 - Keep the current design**<br>**Pros:** {{…}} **Cons:** {{…}} **Implications:** {{…}}<br>In summary {{…}}<br>**Option A - {{name}}**<br>**Pros:** {{…}} **Cons:** {{…}} **Implications:** {{…}}<br>In summary {{…}} | Outline any alternatives explored during the decision-making process. If this decision is Plan A, also consider and describe potential Plan B or Plan C options. |
+| Proposed or Selected Decision* | **Decision: Option {{letter}}**<br>{{the proposed decision}}<br>**Decision Proposal Details:**<br>{{details}} | A detailed explanation of the proposed decision, covering the finer details and specifics. This section should focus on WHAT the decision is, providing a deeper understanding of the choice being made. The title and decision proposal should be distinct, with the title summarizing the decision and the decision proposal providing further context and details. |
+| Implications | **Decision Implication**<br>{{first and second order effects; affected components, contracts, trace rows, and diagram and schema impact by view ID and revision}}<br>**Limitation**<br>{{what becomes harder; mitigation and verification}} | Describe first and second order implications of this decision, whether positive, negative, or neutral. Consider Operating Model implications (Lead, Work & Organise), what new capabilities it will enable, what limitations it may introduce, and what adjustments other components may need to make as a result. |
+| Impacted Digital Domain or Digital Product | {{list}} | List any digital domains or digital products impacted by the decision.<br>NOTE: It is the responsibility of the topic driver to involve stakeholders from the impacted area(s) to ensure transparent decision-making and reduce the risk of future misalignment. |
+| Derived Requirements | {{new obligations, including diagram and schema updates}} | Document any new requirements that arise as a result of this decision. |
+| Related Decisions | {{ADR IDs and relationship}} | Link or list related decisions, such as ADRs, dependencies, or decisions derived from it. |
+| Superseded Decisions | {{ADR ID this replaces, or None}} | Specify any previous decisions this ADR replaces or supersedes. Provide links or references to the original ADRs if available. |
+| Addendum | {{sources and supporting documents with revisions; open Q-IDs; risks — Mitigation: …}} | Add any supporting documents or notes. |
+| Valid From | {{YYYY-MM-DD}} | Decisions are usually neither back- or future- dated. Rather take the decision, and handle consequences using road maps, exceptions and transitional plans. Exception to this may be when decisions have been taken without documentation, thus there may be reason to backdate the ADR. |
+| Revising Moment* | {{YYYY-MM-DD or measurable trigger}} | Specify when this decision should be revisited. This could be after 3 months, 6 months, a year, or based on a specific event or trigger that prompts re-evaluation. Some decisions may have fixed review points, such as license expiration or decommissioning timelines, while others may rely on new insights or external changes to determine the need for revision. |
+| Journal | Date \| Event table below | Track key events related to the ADR by recording when an event occurred and briefly describe what happened. |
+
+| Date | Event |
 |---|---|
-| Status | {{Early-stage, In progress, Decision ready, Decision pending, Conditionally Approved, Approved or REJECTED}} |
-| Decision summary | {{decision and short motivation once approved or rejected; otherwise pending}} |
-| Jira reference | {{key, or none}} |
-| Impact rating | {{high, medium or low, with reason}} |
-| Digital domain | {{domain, or Unknown}} |
-| Driver | {{person responsible for concluding the ADR, or Unknown}} |
-| Approval body | {{exact forum, council or team name, or Unknown (Q-ID)}} |
-| Contributor | {{people with subject knowledge}} |
-| Informed | {{people affected by the decision}} |
-
-## Decision Execution and Compliance
-
-| Field name | ADR-specific content |
-|---|---|
-| Decision compliance status | {{Red, Amber or Green with evidence, or Unknown}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Decision execution mechanism | {{communication, process or technical mechanism that implements the decision}} |
-| Decision enforcement expectation | {{how strictly it must be followed and how compliance is followed up}} |
-
-## Content
-
-| Field name | ADR-specific content |
-|---|---|
-| ID | {{ADR ID}} |
-| ADR title | {{what will be done, not what is prohibited}} |
-| Subject area | {{architecture, integration, data model, technology platform, security or other}} |
-| Sources | {{requirement IDs, design revision, constraints and evidence}} |
-| Valid from | {{YYYY-MM-DD}} |
-| Revising moment | {{date or measurable trigger and evidence source}} |
-
-### Problem Description
-
-{{The key question this decision answers, why it matters now and what changed.}}
-
-### Motivation
-
-{{Why the decision is needed: background and context.}}
-
-### Assumptions and Constraints
-
-- **Assumptions:** {{unproven premises and Q-IDs; not rationale}}.
-- **Constraints:** {{constraints that cannot be traded away}}.
-
-### Decision Options
-
-> *Instruction to be removed: Include the current choice or no change. Repeat one row per option.*
-
-| Option | Pros | Cons | Implications | Disposition and reason |
-|---|---|---|---|---|
-| {{Option A: name}} | {{benefits and supporting evidence}} | {{costs or failure modes}} | {{migration and operating burden}} | {{Proposed, Rejected or Retained, and why}} |
-
-### Proposed or Selected Decision
-
-- **Decision:** {{option and specific rule or boundary}}.
-- **Rationale:** {{decisive constraint, strongest alternative and why it loses}}.
-- **User approach choice:** {{the user's choice and source, kept separate from ADR acceptance}}.
-- **Decision authority evidence:** {{explicit decision by the approval body, or pending}}.
-
-### Implications
-
-- **Decision implication:** {{benefits, disadvantages, affected components, contracts and trace rows}}.
-- **Limitation:** {{what the decision prevents or constrains}}.
-- **Mitigation and verification:** {{how to limit downside and demonstrate the invariant}}.
-
-### Impacted Digital Domains, Products and Requirements
-
-- **Impacted domains or products:** {{list}}.
-- **Derived requirements:** {{new obligations created by this decision}}.
-- **Related decisions:** {{ADR IDs and relationship}}.
-- **Superseded decisions:** {{ADR ID this replaces, only after acceptance; otherwise none}}.
-
-### Risks
-
-| Risk | Impact | Mitigation | Owner |
-|---|---|---|---|
-| {{what could go wrong}} | {{effect}} | {{action}} | {{role, or Unknown}} |
-
-### Addendum - Diagram and Schema Impact
-
-> *Instruction to be removed: Keep baseline and candidate views separate for significant changes. Exclude rejected options from approved views.*
-
-| Before view and element | After view and element | Change in meaning | Schema / contract versions | Checks and approval to renew |
-|---|---|---|---|---|
-| {{diagram ID, revision, node or edge}} | {{distinct view ID, revision and designation}} | {{ownership, relationship or behaviour change}} | {{before and after}} | {{affected gate and recheck}} |
-
-## Open Issues
-
-> *Instruction to be removed: List only Q-IDs from the project register that affect this decision. Do not create a second register.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
-
-## Journal
-
-| Date | Version | Event | Review and status change | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{what happened}} | {{reviewer and outcome; old to new status and decision source; downstream designs, tests and reviews to refresh}} | {{name or agent}} |
+| {{YYYY-MM-DD}} | {{approach choice, decision authority evidence, version, status change or review outcome}} |

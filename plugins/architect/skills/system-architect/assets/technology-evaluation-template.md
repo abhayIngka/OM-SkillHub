@@ -1,17 +1,8 @@
 # {{yyyymmdd-hhmm-nn}} {{Architecture Topic subject}} - Technology Evaluation
 
-> *Instruction to be removed: Use the Ingka Architecture Topic structure to compare solution alternatives, including reuse, no change, build and buy where viable. No hard failure may be hidden by a preference. The recommendation is Proposed and stays separate from the user's choice. Completion check: costs are sourced or Unknown, every viable alternative has an exit path, and the recommendation explains its decisive benefit over the next viable option.*
+> *Instruction to be removed: Ingka Architecture Topic, full (EARCH 118581461); rules and completion check in [05 Technology evaluation](../references/05-technology-evaluation.md).*
 
-| Field | Value |
-|---|---|
-| Status | {{Draft, Reviewed or Stale}} |
-| Version | {{evaluation revision}} |
-| Owner | {{responsible for resolution, or Unknown}} |
-| Reference | {{Jira key or source ID}} |
-| Sources | {{current stack, supported versions, measurements and documented constraints with revisions}} |
-| Assumptions | {{unverified support or cost claims; excluded from the ranking}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Next action | {{choice or evidence still needed}} |
+> *Instruction to be removed: Copy the [document control](_common/document-control.md) block; Assumptions are excluded from the ranking.*
 
 ## 1. Introduction
 
@@ -26,9 +17,17 @@
 
 ## 3. Design Goals and Principles
 
-| Goal or principle (ID) | Description / motivation / implication |
+| Goal | Description / Motivation |
 |---|---|
-| {{DG-01 or DP-01: statement}} | {{why it matters and how it constrains the choice}} |
+| {{statement <AG.yymmdd-hhmm-nn>}} | {{why it matters and how it judges alternatives}} |
+
+| Challenge | Description / Risks |
+|---|---|
+| {{statement <AC.yymmdd-hhmm-nn>}} | {{what makes the choice hard}} |
+
+| Principle / Rule | Description / Motivation |
+|---|---|
+| {{statement <AP.yymmdd-hhmm-nn>}} | {{why it applies and how it constrains the choice}} |
 
 ## 4. Solution Analysis
 
@@ -39,9 +38,9 @@
 
 ### 4.2 Decisions and Assumptions Valid for All Alternatives
 
-| Decision / assumption (ID) | Description / motivation / implication |
+| Decision / Assumption | Description / Motivation / Implication |
 |---|---|
-| {{AD-01: statement}} | {{text, motivation and risk}} |
+| {{statement <AD.yymmdd-hhmm-nn>}} | {{description, motivation and implication or risk}} |
 
 ### 4.3 Hard Constraints
 
@@ -63,6 +62,16 @@
 |---|---|---|---|
 | {{alternative}} | {{benefits against design goals}} | {{costs against design goals}} | {{risk and mitigation}} |
 
+> *Instruction to be removed: Optional. Weights and scores need a stated basis and never override a hard constraint; costs use one period and unit for every alternative, or Unknown (Q-ID).*
+
+| Criterion (design goal or principle) | Weight | {{Alternative A}} score | {{Alternative B}} score |
+|---|---|---|---|
+| {{AG or AP ID}} | {{weight and basis}} | {{score and evidence}} | {{score and evidence}} |
+
+| Alternative | One-off cost | Running cost per period | Period and units | Total over horizon | Source |
+|---|---|---|---|---|---|
+| {{alternative}} | {{amount}} | {{amount}} | {{for example per month, EUR}} | {{total and horizon}} | {{quote or estimate, or Unknown (Q-ID)}} |
+
 ### 5.2 Recommendation
 
 - **Proposed recommendation:** {{alternative and decisive benefit; explain if only one survived}}.
@@ -71,22 +80,12 @@
 
 ## 6. Open Issues
 
-> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+> *Instruction to be removed: Copy the [Open Issues block](_common/open-issues.md) here in full.*
 
 ## 7. People Involved in Resolution
 
-| Role | Name, role and organisation |
-|---|---|
-| Responsible for resolution | {{name, or Unknown}} |
-| Architects, engineers and SMEs involved | {{names and roles}} |
-| Requirement expertise involved | {{names and roles}} |
+> *Instruction to be removed: Copy the full variant of the [People Involved in Resolution block](_common/people-involved.md) here in full.*
 
 ## 8. Revision History
 
-| Date | Version | Description | Review and approval | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{reviewer, outcome and disposition, or pending}} | {{name or agent}} |
+> *Instruction to be removed: Copy the default variant of the [Revision History block](_common/revision-history.md) here in full.*

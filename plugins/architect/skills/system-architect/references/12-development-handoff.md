@@ -22,7 +22,7 @@ Use [discovery](discovery.md) to compare approval and review records with curren
 2. Break work into small, independently verifiable tasks. Give each a stable ID, requirement and ADR links, dependencies, inputs and outputs, affected modules, expected behavior and a checkable result. Order prerequisites first and resolve cycles.
 3. Specify each task's acceptance test, relevant contract checks, failure or boundary cases, verification steps and expected results. Describe the failing condition before the change and the observable success afterward. Do not run any steps.
 4. Sequence compatible versions, data migration, reconciliation, rollout criteria, monitoring, rollback triggers and recovery. Identify operational readiness checks, remaining risks and confirmed responsibilities or gaps.
-5. Check the plan against every trace row and interface. Ensure no task consumes an output before it exists. Index the plan, reviewed artifacts, approval, checks and residual risks by exact revision. Keep outputs local without separate publishing consent.
+5. Check the plan against every trace row and interface. Ensure no task consumes an output before it exists. Index the plan, reviewed artifacts, approval, checks and residual risks by exact revision. Tell developers to read the accepted ADRs, in both Ingka formats, before changing the areas they cover, and link the ADR index or dashboard label. The handoff target is the Solution Architecture Design output: JIRA Epics/Stories/Tasks on Digital Product and Software System level, which the PO creates and prioritises; map each task to them without editing the backlog. Keep outputs local without separate publishing consent.
 
 ## Diagrams and schemas to create or update
 
@@ -34,11 +34,15 @@ Resolve each handoff link to its approved revision. Check task order against pro
 
 **Decisions:** Determine the technical dependency order and verifiable task boundaries. Do not set backlog priority, estimates or release dates.
 
+**Release dates:** Keep the Ingka Release Plan column names `Due date` (header table) and `Due Date` (phase tables). Write `Not set (owned by PO/Engineering)` unless the PO or Engineering supplied a date; then write that date and cite its source.
+
 **Evidence:** Link approved revisions, independent review and rechecks, requirement IDs, ADRs, current project paths and test conventions. Expected results are not executed results.
 
 ## Exit criteria
 
 Engineering can find the approved basis and verify each task, migration, rollback and operational control. The catalogue, register and deliverables match the approved package. No unresolved question blocks the work.
+
+**Template rules and completion checks.** The plan records intended work, not executed results: every requirement has a task and a check, dependencies are acyclic, paths are confirmed or Proposed, and rollout and recovery have observable criteria. The handoff refers to artefacts by ID and revision rather than copying divergent versions, and implies no implementation, deployment, publication or [attachment upload](confluence-publishing.md#diagram-attachments): Engineering can find every approved artefact, editable diagram, schema and check, start with a dependency-safe task, and identify rollout limits, rollback and risks.
 
 **Blocked path:** If approval is absent, vague or stale, a blocking question remains, or a required diagram, schema or review check is incomplete, withhold the plan. Name the precise gate and return to discovery, validation or approval. A missing publishing yes does not block local handoff.
 

@@ -1,25 +1,15 @@
 # Implementation and Release Plan - {{approved capability}}
 
-> *Instruction to be removed: Write only after both independent reviews pass, required diagram and schema checks are evidenced, the register has no blocking question and the user has explicitly approved this design revision. This plan records intended work, not executed results. Release phases follow the Ingka release plan order: Prerequisites, Live: Acceptance, Rollback: Acceptance, Live: Production, Rollback: Production. Completion check: every requirement has a task and a check, dependencies are acyclic, paths are confirmed or Proposed, and rollout and recovery have observable criteria.*
+> *Instruction to be removed: Ingka Release Plan (AOL 466903328) with the task breakdown; write it only when the design is Ready. Rules and completion check in [12 Development handoff](../references/12-development-handoff.md).*
 
-| Field | Value |
-|---|---|
-| Status | {{Draft, Reviewed or Stale; not execution progress}} |
-| Version | {{plan revision}} |
-| Owner | {{release owner, or Unknown}} |
-| Reference | {{Jira key or epic}} |
-| Sources | {{approved design set, requirement IDs, ADRs and contracts with exact revisions}} |
-| Due date | {{agreed date, or not agreed}} |
-| Assumptions | {{unverified non-blocking claims excluded from task requirements}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Next action | {{next planning action or handoff}} |
+> *Instruction to be removed: Copy the [document control](_common/document-control.md) block; Status is document progress, not execution progress. Rename Reference to **Jira Reference** and add **Due date**, the Ingka Release Plan header fields; the date follows the [release-date rule](../references/12-development-handoff.md#validation).*
 
 ## 1. Introduction
 
 - **Goal:** {{observable result of the release}}. **Exclusions:** {{scope limits}}.
 - **Owner:** {{who makes sure the release happens with all preparations done}}.
 - **Who will be affected:** {{customers, co-workers or third parties and how they are informed}}.
-- **When:** {{agreed release window and reason, or Unknown (Q-ID)}}.
+- **When:** {{release window and reason supplied by the PO or Engineering, with source, or Not set (owned by PO/Engineering)}}.
 - **Shared constraints:** {{quality limits, compatibility guarantees and invariants applying to all tasks}}.
 
 ## 2. Gate Evidence
@@ -57,9 +47,33 @@
 
 ## 5. Release Plan
 
-| Phase | # | Task | Owner | Due date | Verification and stop trigger | Notes |
-|---|---|---|---|---|---|---|
-| {{Prerequisites, Live: Acceptance, Rollback: Acceptance, Live: Production or Rollback: Production}} | {{1}} | {{action and task IDs}} | {{role, or Unknown}} | {{date, or not agreed}} | {{check, signal, window and threshold}} | {{cohort, communication or dependency}} |
+> *Instruction to be removed: One table per Ingka phase, in this order. Notes hold the verification check, signal, window, threshold and stop trigger, then cohort, communication or dependency. Due Date follows the [release-date rule](../references/12-development-handoff.md#validation).*
+
+### Prerequisites
+
+| # | Task | Owner | Due Date | Notes |
+|---|---|---|---|---|
+| {{1}} | {{action and task IDs}} | {{role, or Unknown}} | {{supplied date and source, or Not set (owned by PO/Engineering)}} | {{check, signal, window, threshold and stop trigger}} |
+
+### Live: Acceptance
+
+| # | Task | Owner | Due Date | Notes |
+|---|---|---|---|---|
+
+### Rollback: Acceptance
+
+| # | Task | Owner | Due Date | Notes |
+|---|---|---|---|---|
+
+### Live: Production
+
+| # | Task | Owner | Due Date | Notes |
+|---|---|---|---|---|
+
+### Rollback: Production
+
+| # | Task | Owner | Due Date | Notes |
+|---|---|---|---|---|
 
 ## 6. Migration and Operational Readiness
 
@@ -72,21 +86,12 @@
 
 ## 7. Open Issues
 
-> *Instruction to be removed: Non-blocking Q-IDs only. If a blocker appears, stop planning and return to validation.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+> *Instruction to be removed: Copy the [Open Issues block](_common/open-issues.md) here in full.*
 
 ## 8. Contributors
 
-| Role | Name, role and organisation |
-|---|---|
-| Responsible | {{architect or release owner, or Unknown}} |
-| Contributors | {{engineering teams involved}} |
+> *Instruction to be removed: Copy the [Contributors block](_common/contributors.md) here in full.*
 
 ## 9. Revision History
 
-| Date | Version | Description | Review and approval | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{significant change; coverage and dependency checks}} | {{feedback and corrections, or pending}} | {{name or agent}} |
+> *Instruction to be removed: Copy the default variant of the [Revision History block](_common/revision-history.md) here in full.*

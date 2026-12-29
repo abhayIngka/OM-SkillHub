@@ -1,26 +1,18 @@
 # Security and Compliance Assessment - {{system and scope}}
 
-> *Instruction to be removed: Follow the Ingka Security Baseline and Threat Modeling structures. This assessment is not certification. Use field names and data classes, never real values. Applicable privacy assessments include Privacy by Design (PbD), Data Protection Impact Assessment (DPIA), Transfer Impact Assessment (TIA), Legitimate Interest Assessment (LIA), Business Impact Assessment (BIA), Country Risk Assessment (CRA) and Analytics Compatibility Assessment (ACA); their applicability must be confirmed, not assumed. Explain why a control does not apply instead of dropping it. Completion check: each sensitive flow maps to applicable obligations, evidence or a stated gap, and every material remediation has a recheck.*
+> *Instruction to be removed: Ingka Security Baseline (CYBERSEC 1126712315) and Threat Modeling (SSEC 346917992) structures; an assessment, not certification. Rules and completion check in [10 Security and compliance](../references/10-security-compliance-review.md).*
 
-| Field | Value |
-|---|---|
-| Status | {{Draft, Reviewed or Stale}} |
-| Version | {{assessment revision}} |
-| Owner | {{responsible architect or security champion, or Unknown}} |
-| Reference | {{Jira key or source ID}} |
-| Sources | {{design, contracts, data inventory and applicable policy sections with revisions}} |
-| Boundary | {{systems, environments, parties and exclusions}} |
-| Limits | {{material not inspected and obligations awaiting confirmation}} |
-| Assumptions | {{unconfirmed applicability claims; excluded from conclusions}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Next action | {{next control or evidence request}} |
+> *Instruction to be removed: Copy the [document control](_common/document-control.md) block; Assumptions are excluded from conclusions. Add **Boundary** (systems, environments, parties and exclusions) and **Limits** (material not inspected, obligations awaiting confirmation).*
 
 ## 1. Introduction
 
 - **Purpose and scope:** {{what is assessed and why}}.
-- **Applicability:** {{confirmed data classes, jurisdictions, regulations, residency rules and applicable metal rating, with source or Q-ID}}.
+- **Applicability:** {{confirmed data classes, jurisdictions, regulations and residency rules, with source or Q-ID}}.
+- **Applies to Metal Ratings:** {{Bronze, Silver, Gold or Platinum, with source, or Unknown (Q-ID)}}.
 
 ## 2. Compliance Standards
+
+> *Instruction to be removed: Privacy assessments are PbD (Ingka Privacy by Design, which includes the DPIA from 2026-04-13), TIA, LIA, BIA, CRA and ACA; confirm each one's applicability with its source, never assume it.*
 
 | Standard, policy or assessment | Version and section | Applicability and source | Status and reference |
 |---|---|---|---|
@@ -36,21 +28,37 @@
 
 ### 4.1 Use Cases
 
-| ID | Use case | Description | Diagram ID and revision |
-|---|---|---|---|
-| {{UC-01}} | {{name}} | {{actor and data handled}} | {{trust boundary or sequence view}} |
+> *Instruction to be removed: Link a trust-boundary diagram for the scope, drawn as a Software Data Flow view, and any supplementary diagrams per use case.*
 
-### 4.2 Threats and Countermeasures
+| ID | Use Case | Description |
+|---|---|---|
+| {{UC1}} | {{name}} | {{actor, data handled and diagram ID}} |
 
-| Use case | Threat category | Vulnerability category | Technology | Threat | Countermeasure | Verification | Severity | Tracking reference |
-|---|---|---|---|---|---|---|---|---|
-| {{UC-ID}} | {{authentication, authorisation, injection, data exposure, availability or other}} | {{category}} | {{web, mobile, service-to-service, database or other}} | {{attacker action and goal}} | {{control and enforcement location}} | {{test or evidence, or Not run}} | {{Critical, Major or Minor}} | {{Jira key, or pending}} |
+### 4.2 Threat Model Baseline
 
-## 5. Security Controls
+> *Instruction to be removed: Copy every row of the [SSEC baseline](../references/threat-model-baseline.md) and fill the team columns. Threat Category is M2M, User, Data store or Deployment; cover supply chain through Known Vulnerabilities and DevOps, and secrets through Cloud Security and IAM with the LLD vault reference.*
 
-| Control or setting | Description and source | Firm option (recommended) | Flexible option and rationale | Enforcement location | Evidence or Q-ID |
+| Relevant for team? | Use Case(s) | Threat Category | Vulnerability category | Technology | Threat | Countermeasure | Verification | Severity | Jira Link |
+|---|---|---|---|---|---|---|---|---|---|
+| {{Yes, or No with reason}} | {{UC IDs}} | {{from baseline}} | {{from baseline}} | {{from baseline}} | {{from baseline}} | {{from baseline, or the team's control}} | {{test or evidence, or Not run}} | {{Critical, Major or Minor}} | {{key, or pending}} |
+
+### 4.3 Digital-Product-Specific Threats and Countermeasures
+
+| Use Case(s) | Threat | Countermeasure | Verification | Severity | Jira Link |
 |---|---|---|---|---|---|
-| {{control ID}} | {{testable obligation and policy section}} | {{required value or behaviour}} | {{permitted alternative, trade-off and conditions}} | {{diagram ID, revision, step and component}} | {{design or implementation evidence, or gap}} |
+| {{UC IDs}} | {{attacker action and goal}} | {{control and enforcement location}} | {{test or evidence, or Not run}} | {{Critical, Major or Minor}} | {{key, or pending}} |
+
+## 5. Baseline Settings
+
+| Setting | Description | Firm Option (Recommended) | Flexible Option (Alternatives) |
+|---|---|---|---|
+| {{control or setting ID}} | {{testable obligation and policy section}} | {{required value or behaviour}} | {{permitted alternatives and conditions}} |
+
+| Setting | Enforcement location | Evidence or Q-ID |
+|---|---|---|
+| {{ID}} | {{diagram ID, revision, step and component}} | {{design or implementation evidence, or gap}} |
+
+- **Rationale:** {{why the firm or flexible option was chosen, and the security versus usability trade-off}}.
 
 > *Instruction to be removed: Cover authorisation, data minimisation, audit event content, redaction, log access and restoration of retained data.*
 
@@ -60,30 +68,25 @@
 |---|---|---|---|---|---|---|
 | {{control ID}} | {{boundary or field}} | {{exposure}} | {{Critical, Major or Minor}} | {{action}} | {{recheck and result}} | {{confirmed owner, or Unknown}} |
 
-## 7. Auditing and Review
+## 7. Auditing and Compliance
 
 - **Monitoring and audit:** {{how compliance is monitored and audited}}.
 - **Exceptions and deviations:** {{documented exceptions, authority and expiry, or none}}.
 - **Residual risks:** {{what remains and who can accept it}}.
-- **Review cadence:** {{how often this assessment is reviewed and by whom}}.
+- **Review and update process:** {{how often this assessment is reviewed and by whom}}.
 
 ## 8. Open Issues
 
-> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+> *Instruction to be removed: Copy the [Open Issues block](_common/open-issues.md) here in full.*
 
 ## 9. Contributors
 
-| Role | Name, role and organisation |
-|---|---|
-| Responsible | {{architect or security champion, or Unknown}} |
-| Contributors | {{security, privacy and engineering specialists consulted}} |
+> *Instruction to be removed: Copy the [Contributors block](_common/contributors.md) here in full.*
 
 ## 10. Revision History
 
-| Date | Version | Description | Review and approval | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{reviewer, findings, changes and recheck evidence, or pending}} | {{name or agent}} |
+> *Instruction to be removed: Copy the security baseline variant of the [Revision History block](_common/revision-history.md) here in full.*
+
+## 11. References
+
+- {{policy, standard, baseline or document used, by plain-text ID, title and revision}}.

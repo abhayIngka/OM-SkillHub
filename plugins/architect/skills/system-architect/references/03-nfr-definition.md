@@ -40,6 +40,8 @@ Check units, denominators, percentiles, scope and measurement windows against th
 
 Every applicable NFR maps to an evidenced scenario and verification method or a named blocker. Critical and recovery paths have recorded actions. Only confirmed limits can constrain design.
 
+**Template rules and completion check:** give latency percentiles, availability windows, RTO and RPO their own IDs. Keep observed, agreed and proposed values distinct; BYT desired default values are team defaults, not agreed targets. Every applicable BYT area maps to a flow and a measurement definition or a named gap, and a missing target still blocks dependent decisions.
+
 **Blocked path:** If load, measurement scope or a hard target is missing, stop dependent sizing, trade-offs and verification thresholds. Return the highest-impact question first.
 
 **Next:** In a full workflow, [assess feasibility](04-technical-feasibility.md).
