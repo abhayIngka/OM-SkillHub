@@ -1,18 +1,8 @@
 # PRD Review - {{product or capability}}
 
-> *Instruction to be removed: Review the supplied PRD against the Ingka PRD structure. Do not rewrite the PRD or decide business scope; return findings and questions to the Product Owner. Replace every placeholder with sourced content, `Not applicable` with evidence, or `Unknown (Q-ID)`. Completion check: every requirement maps to a use case and an acceptance check or a named gap, and disputed business choices remain with the Product Owner.*
+> *Instruction to be removed: PRD review against the Ingka PRD Template (SSPP 1467451840); rules and completion check in [01 PRD review](../references/01-prd-review.md).*
 
-| Field | Value |
-|---|---|
-| Status | {{Draft, Reviewed or Stale}} |
-| Version | {{review revision}} |
-| Owner | {{reviewing architect, or Unknown}} |
-| Reference | {{PRD ID, Jira key and exact revision}} |
-| Sources | {{PRD sections and supporting decisions with revisions}} |
-| Decision authority | {{who resolves scope and acceptance disputes, or Unknown (Q-ID)}} |
-| Assumptions | {{unverified PRD claims and Q-IDs; not design inputs}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Next action | {{next unresolved source section or journey}} |
+> *Instruction to be removed: Copy the [document control](_common/document-control.md) block; Reference holds the PRD ID, its template and exact revision. Add **Decision authority**: who resolves scope and acceptance disputes, or Unknown (Q-ID).*
 
 ## 1. Introduction
 
@@ -22,61 +12,51 @@
 
 ## 2. PRD Completeness
 
-> *Instruction to be removed: Check each Ingka PRD section. Use Yes, Partial or No. Distinguish missing information from an explicit exclusion.*
+> *Instruction to be removed: Present is Yes, Partial or No; distinguish missing information from an explicit exclusion. Section titles are the SSPP PRD's. If the PRD uses the COS "05 PRD Template", map it by its headings (Problem Alignment, Solution Alignment, Launch Plan, Appendix) and record which template the PRD used in Reference.*
 
 | # | PRD section | Present | Source section | Finding or Q-ID |
 |---|---|---|---|---|
-| 1 | Owners: Business Owner, Product Owner, Engineering Manager, receiving team | {{Yes, Partial or No}} | {{section}} | {{ID or none}} |
-| 2 | Goal: target outcome, current baseline, definition of done | {{Yes, Partial or No}} | {{section}} | {{ID or none}} |
-| 3 | Problem statement and target audience | {{Yes, Partial or No}} | {{section}} | {{ID or none}} |
-| 4 | User and business value, link to strategy | {{Yes, Partial or No}} | {{section}} | {{ID or none}} |
-| 5 | Proposed solution and alternatives considered | {{Yes, Partial or No}} | {{section}} | {{ID or none}} |
-| 6 | Out of scope | {{Yes, Partial or No}} | {{section}} | {{ID or none}} |
-| 7 | Hypothesis and success metrics | {{Yes, Partial or No}} | {{section}} | {{ID or none}} |
-| 8 | Acceptance criteria and operational readiness: service levels, operability, documentation, security, privacy, compliance | {{Yes, Partial or No}} | {{section}} | {{ID or none}} |
-| 9 | Key stakeholders, dependencies and risks, including funding, cost and capacity | {{Yes, Partial or No}} | {{section}} | {{ID or none}} |
-| 10 | Timeline, go-to-market and delivery model | {{Yes, Partial or No}} | {{section}} | {{ID or none}} |
-| 11 | Post-launch learnings and handover confirmation | {{Yes, Partial or No}} | {{section}} | {{ID or none}} |
+| 1 | Owners: Business Owner, Product Owner, Engineering Manager, Receiving Core Team | {{Yes, Partial or No}} | {{section}} | {{ID or none}} |
+| 2 | Goal: target outcome, current baseline, definition of done | | | |
+| 3 | Problem statement and target audience | | | |
+| 4 | User and business value: benefit and link to strategy | | | |
+| 5 | Proposed solution: approach and alternatives considered | | | |
+| 6 | Out of scope | | | |
+| 7 | Hypothesis and success metrics | | | |
+| 8 | Acceptance criteria and operational readiness: service levels, operability, documentation, security, privacy, compliance | | | |
+| 9 | Key Stakeholders, Dependencies and risks: including funding, operating cost and capacity | | | |
+| 10 | Timeline and go-to market: launch date, go-to-market plan and delivery model | | | |
+| 11 | Post-launch learnings and next steps: outcome, key learnings and handover confirmation | | | |
 
 ## 3. Use Cases
 
 | UC ID | Actor | Trigger and precondition | Normal flow and outcome | Alternative and exception flows | Business rules | FR / NFR IDs | Acceptance check or gap |
 |---|---|---|---|---|---|---|---|
-| {{UC-01}} | {{role}} | {{starting state}} | {{visible result}} | {{what the actor sees on failure or interruption}} | {{rule and source}} | {{original IDs}} | {{Given / When / Then, or Q-ID}} |
+| {{UC-01}} | {{role}} | {{starting state}} | {{visible result}} | {{what the actor sees on failure}} | {{rule and source}} | {{original IDs}} | {{Given / When / Then, or Q-ID}} |
 
 ## 4. Findings for the Product Owner
 
-> *Instruction to be removed: Issue is an ambiguity, a contradiction (cite both sides) or a missing acceptance criterion. Ask for one precise business choice per finding.*
+> *Instruction to be removed: One precise business choice per finding: an ambiguity, a contradiction (cite both sides) or a missing acceptance criterion.*
 
 | Finding ID | Requirement and source | Issue | Design impact | Decision needed | Answer and source |
 |---|---|---|---|---|---|
-| {{F-01}} | {{ID and section}} | {{what cannot be inferred}} | {{boundary or check affected}} | {{business choice}} | {{decision evidence or Unknown}} |
+| {{F-01}} | {{ID and section}} | {{what cannot be inferred}} | {{boundary or check affected}} | {{business choice}} | {{evidence, or Unknown}} |
 
 ## 5. Traceability
 
-> *Instruction to be removed: Start the project trace table here if none exists. In review mode return proposed rows separately.*
+> *Instruction to be removed: Affected rows only; the table is defined in [definitions](../references/definitions.md#evidence-and-identity). With no project trace table, start one in the project's architecture location. In review mode the rows are proposed.*
 
-| Requirement/NFR | Question or decision | ADR | Diagram ID and revision | Component | API/event | Entity or schema | Verification | Gap |
-|---|---|---|---|---|---|---|---|---|
-| {{ID and behaviour}} | {{Q-ID or decision}} | {{ADR ID or none}} | {{workflow view and revision}} | {{confirmed boundary}} | {{exchange}} | {{model ID}} | {{acceptance check and evidence}} | {{blocked work and Q-ID}} |
+- **Affected trace rows:** {{requirement/NFR ID: added, changed or gap}}.
+- **Project trace table:** {{location and revision}}.
 
 ## 6. Open Issues
 
-> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+> *Instruction to be removed: Copy the [Open Issues block](_common/open-issues.md) here in full.*
 
 ## 7. Contributors
 
-| Role | Name, role and organisation |
-|---|---|
-| Responsible | {{accountable architect, or Unknown}} |
-| Contributors | {{Product Owner and specialists consulted}} |
+> *Instruction to be removed: Copy the [Contributors block](_common/contributors.md) here in full.*
 
 ## 8. Revision History
 
-| Date | Version | Description | Review and approval | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{reviewer, outcome and disposition, or pending}} | {{name or agent}} |
+> *Instruction to be removed: Copy the default variant of the [Revision History block](_common/revision-history.md) here in full.*

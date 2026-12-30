@@ -1,18 +1,8 @@
 # Solution High Level Design - {{scope}}
 
-> *Instruction to be removed: Follow the Ingka Solution High Level Design structure and the Solution Architecture Design Policy (EA-Policy-SADP). Use official System Master Catalog (SMC) names. A logical model not aligned with the Architecture Area Logical Model (AALM) is conceptual; label it so. Record every view in the diagram catalogue and refer to it by ID and revision. Completion check: the required views have checks against their exact revisions, names and flows agree, logical and runtime boundaries are distinct, every choice traces to evidence, and remaining risks and the early review state are visible.*
+> *Instruction to be removed: Ingka Solution High Level Design (EARCH 178950533) with the DIW HLD additions (DIW 1177581728) and EA-Policy-SADP; rules and completion check in [06 Solution architecture](../references/06-solution-architecture.md).*
 
-| Field | Value |
-|---|---|
-| Status | {{Draft, Reviewed or Stale}} |
-| Version | {{design revision}} |
-| Owner | {{responsible solution architect or lead engineer, or Unknown}} |
-| Reference | {{Jira epic or backlog reference}} |
-| Sources | {{PRD, current state, NFRs, decisions and exact revisions}} |
-| Approach choice | {{options, Proposed recommendation, the user's choice and its evidence; not final approval}} |
-| Assumptions | {{unconfirmed dependency or capacity claims and Q-IDs}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Next action | {{next ADR, revision or review}} |
+> *Instruction to be removed: Copy the [document control](_common/document-control.md) block. Add **Approach choice**: options, the Proposed recommendation and the user's choice with its evidence; not final approval.*
 
 ## 1. Introduction
 
@@ -37,29 +27,33 @@
 
 ### 2.3 Architecture Guidance
 
+> *Instruction to be removed: List the Ingka Generic Integration Patterns and API styles (EA-RULE-SADP-IPAPI) first, then other patterns from the [pattern list](../references/cloud-patterns.md).*
+
 | Guidance | Type | Relevance and alignment |
 |---|---|---|
-| {{name and revision}} | {{EA principle, blueprint, enterprise ADR, architecture note or data product guideline}} | {{how the design complies, or deviation and Q-ID}} |
+| Generic Software Integration Patterns and API Classifications | {{EA standard (EA-RULE-SADP-IPAPI)}} | {{patterns and API styles used, by integration}} |
+| {{name and revision}} | {{EA principle, blueprint, enterprise ADR, architecture note, data product guideline or design pattern}} | {{how the design complies, or deviation and Q-ID}} |
 
 ### 2.4 Existing System Context
 
-| System (SMC name) | Description / characteristics |
+| System | Description / Characteristics |
 |---|---|
-| {{system}} | {{capabilities, APIs, data, deployment and NFR constraints from the current-state document}} |
+| {{SMC name}} | {{capabilities, APIs, data, deployment and NFR constraints from the current-state document}} |
 
 ## 3. Solution Design
 
 ### 3.1 Architecture Principles
 
-| Principle (ID) | Description / motivation / implication |
+| Principle / Rule | Description / Motivation / Implication |
 |---|---|
-| {{DP-01: statement}} | {{EA principle highlighted or solution-specific rule}} |
+| {{statement <DP.yymmdd-hhmm-nn>}} | {{EA principle highlighted or solution-specific rule; motivation; implication}} |
 
 ### 3.2 Design Goals
 
-| Design goal (ID) | Motivation | Implication | Measurement |
-|---|---|---|---|
-| {{DG-01: statement}} | {{landscape gap or ambition}} | {{effect on design choices}} | {{how closure is verified}} |
+| Goal | Description / Motivation / Implication / Measurement |
+|---|---|
+| {{statement <DG.yymmdd-hhmm-nn>}} | {{landscape gap or ambition; effect on design choices; how closure is verified}} |
+| {{cost goal <DG.yymmdd-hhmm-nn>}} | {{cost driver and budget source; Measurement: cost per unit and period against the budget}} |
 
 ### 3.3 Solution Approach
 
@@ -73,8 +67,8 @@
 
 ### 3.5 Logical View
 
-- **Logical components:** {{AALM components and their capability dependencies, or Conceptual with reason}}.
-- **Logical component interactions:** {{interaction views per significant use case, by diagram ID}}.
+- **Logical Components Overview:** {{AALM components and their capability dependencies, or Conceptual with reason}}.
+- **Logical Component Interaction Views:** {{interaction views per significant use case, by diagram ID}}.
 
 ### 3.6 Solution Dependency Overview
 
@@ -85,7 +79,8 @@
 | Deployment | {{view}} | {{approved environments, regions, zones and instances}} | {{hosting decision}} |
 | Trust boundaries | {{view}} | {{identity, data classification and enforcement points}} | {{control source}} |
 
-**Diagram key messages:** {{what a reader must notice}}.
+- **Diagram key messages:** {{what a reader must notice}}.
+- **References to Solution Sequence Diagrams:** {{per use case, capability-level names, by diagram ID}}.
 
 ### 3.7 Responsibilities
 
@@ -95,24 +90,23 @@
 
 ### 3.8 System Integrations
 
-> *Instruction to be removed: API style is Web API, Event API or Data Access API. Integration pattern is Request-Reply, Data Replication, Messaging, Pub-Sub, Modular Frontend, Media Streaming or Other. A capability dependency can use several APIs.*
+> *Instruction to be removed: API Style is Web API, Event API or Data Access API. Integration Pattern is Request-Reply, Data Replication, Messaging, Pub-Sub, Modular Frontend, Media Streaming or Other. A capability dependency can use several APIs.*
 
-| Capability dependency | API provider system | API consumer system | API name | API style | Integration pattern | API specification | Status / comment |
+| Capability Dependency | API Provider System | API Consumer System | API Name | API Style | Integration Pattern | API Specification | Status / Comment |
 |---|---|---|---|---|---|---|---|
 | {{dependency name}} | {{SMC name}} | {{SMC name}} | {{API name}} | {{style}} | {{pattern}} | {{contract ID and version}} | {{prospect, dev or prod; comment}} |
 
-| Capability dependency | UI provider system | UI consumer system | UI name | UI architecture pattern | UI integration method | Status / comment |
+| Capability Dependency | UI Provider System | UI Consumer System | UI Name | UI Architecture Pattern | UI Integration Method | Status / Comment |
 |---|---|---|---|---|---|---|
 | {{dependency name}} | {{SMC name}} | {{SMC name}} | {{UI name}} | {{Modular Frontend or Standalone Application}} | {{method}} | {{status}} |
 
-- **Solution sequence diagrams:** {{per use case, capability-level names, by diagram ID}}.
-- **Integration scenario diagrams:** {{per use case, actual API or UI names, by diagram ID}}.
+- **Reference to System Integration diagrams:** {{per use case, actual API or UI names, by diagram ID}}.
 
 ### 3.9 Decisions and Assumptions
 
-| Decision / assumption (ID) | Description | Motivation | Risks | ADR |
-|---|---|---|---|---|
-| {{SDD-01: statement}} | {{what is decided}} | {{requirement or design goal}} | {{risk}} | {{ADR ID, or none}} |
+| Decision / Assumption | Description | Motivation | Risks |
+|---|---|---|---|
+| {{statement <SDD.yymmdd-hhmm-nn>}} | {{what is decided; ADR ID if any}} | {{requirement or design goal; the simpler alternative rejected and why}} | {{risk}} |
 
 ### 3.10 Data Architecture
 
@@ -127,37 +121,49 @@
 
 | Failure domain or dependency | Observable effect | Containment / degraded mode | Recovery and data check | Signal and operator action |
 |---|---|---|---|---|
-| {{zone, store or external system}} | {{affected journey}} | {{fallback or explicit refusal}} | {{restore, reconcile and verify}} | {{alert threshold and action}} |
+| {{zone, store or external system}} | {{affected journey}} | {{fallback or explicit refusal}} | {{restore, reconcile and verify}} | {{SLI, SLO with its NFR ID, alert threshold, dashboard and operator action}} |
 
 - **Service model:** {{application and technical services, production environments and service levels}}.
 - **Capacity and resilience:** {{load, headroom, redundancy, RTO and RPO, and evidence gaps}}.
+- **Cost:** {{cost drivers; estimate with units and period, its source or Unknown (Q-ID); scaling behaviour of cost with load}}.
 - **Change safety:** {{migration order, coexistence, rollout signals and rollback limits}}.
 - **Developer experience:** {{local setup, test seams, diagnosis and support cost}}.
 
 ### 3.12 Design Justification
 
+> *Instruction to be removed: One row per applicable BYT NFR area (1-13), citing NFR IDs; run the area's checks from the [NFR area checklist](../references/nfr-area-checklist.md). Mark an area Not applicable with its reason.*
+
 | FR / NFR and trace row | Decision / ADR | Mechanism and component | Budget or invariant | Verification and evidence gap |
 |---|---|---|---|---|
-| {{ID and scenario}} | {{choice and trade-off}} | {{how the design works}} | {{limit, unit or rule}} | {{planned check vs observed evidence}} |
+| 1 Design and Implementation: {{NFR IDs}} | {{choice and trade-off}} | {{how the design works}} | {{limit, unit or rule}} | {{planned check vs observed evidence}} |
+| 2 Building and distribution | | | | |
+| 3 Documentation and training | | | | |
+| 4 Testing | | | | |
+| 5 Observability | | | | |
+| 6 Security and compliance | | | | |
+| 7 Performance and KPIs | | | | |
+| 8 Resilience and fault tolerance | | | | |
+| 9 Release deployment to production | | | | |
+| 10 Cost effectiveness | | | | |
+| 11 Support and maintenance | | | | |
+| 12 Code quality | | | | |
+| 13 Agentic AI | | | | |
+| {{FR ID and scenario}} | | | | |
+
+### 3.13 Conclusions & Recommendations
+
+- **Key conclusions:** {{summary of key conclusions and decisions}}.
+- **Next steps:** {{next ADRs, reviews or experiments}}.
+- **Revisit as the system grows:** {{trigger, threshold or date and the decision to revisit}}.
 
 ## 4. Open Issues
 
-> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+> *Instruction to be removed: Copy the [Open Issues block](_common/open-issues.md) here in full.*
 
 ## 5. Contributors
 
-| Role | Name, role and organisation |
-|---|---|
-| Responsible for Solution Design | {{name, or Unknown}} |
-| Architects and engineers involved | {{names and roles}} |
-| Requirement SMEs and other expertise | {{names and roles}} |
+> *Instruction to be removed: Copy the [Contributors block](_common/contributors.md) here in full.*
 
 ## 6. Revision History
 
-| Date | Version | Description | Review and approval | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{user feedback, independent early review and rechecks, or pending}} | {{name or agent}} |
+> *Instruction to be removed: Copy the default variant of the [Revision History block](_common/revision-history.md) here in full.*

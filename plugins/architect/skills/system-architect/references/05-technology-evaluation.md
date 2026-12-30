@@ -40,6 +40,8 @@ Check that each hard exclusion cites a binding limit, viable options use compara
 
 Hard filters, trade-offs, option-view dispositions, recommendation and reversal criteria are visible. User choices have sources. A missing choice blocks only dependent work.
 
+**Template rules and completion check:** compare reuse, no change, build and buy where viable; no hard failure may hide behind a preference. Costs are sourced or Unknown, every viable alternative has an exit path, and the recommendation explains its decisive benefit over the next viable option.
+
 **Blocked path:** With no viable option, return to feasibility. With an unknown decisive limit, propose a bounded check. Do not declare an unchosen option selected.
 
 **Next:** In a full workflow, [draft the HLD](06-solution-architecture.md) once the approach is chosen.

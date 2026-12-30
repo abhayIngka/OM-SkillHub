@@ -17,12 +17,12 @@ Own the technical design and its rationale. The Product Owner resolves business 
 
 ## Ingka document format
 
-Every output follows the Ingka structure built into its template:
+Every output follows the Ingka structure built into its template. Templates stay short: shared sections live once in [assets/_common](assets/_common/), and a template line that names a block stands for that block. **Outputs contain these sections in full**, under the heading names of their Ingka source.
 
 1. **Title** `<Document type> - <Scope>`, or the Ingka ID convention for ADRs and architecture topics.
-2. **Document control table** with status (`Draft`, `Reviewed` or `Stale`), version, owner, reference, sources with exact revisions, assumptions, last updated and next action. ADRs use the Ingka ADR Overview and Decision Execution & Compliance tables instead.
-3. **Numbered sections** in the template's order. Keep headings and table columns; add rows, not columns. Mark an unused section `Not applicable` with evidence rather than deleting it.
-4. **Closing sections:** Open Issues with Q-IDs from the single project register, Contributors and Revision History. ADRs close with a Journal.
+2. **Document control table** ([block](assets/_common/document-control.md)) with status (`Draft`, `Reviewed` or `Stale`), version, owner, reference, sources with exact revisions, assumptions, last updated and next action. ADRs use their Ingka tables instead: Overview and Decision Execution & Compliance (EA ADR) or Summary (Solution ADR).
+3. **Numbered sections** in the template's order. Keep Ingka headings, field names, table columns and ID formats; add rows, not columns. Mark an unused section `Not applicable` with evidence rather than deleting it.
+4. **Closing sections:** [Open Issues](assets/_common/open-issues.md) with Q-IDs from the single project register, [Contributors](assets/_common/contributors.md) or, for architecture topics, [People Involved in Resolution](assets/_common/people-involved.md), and [Revision History](assets/_common/revision-history.md). ADRs close with their own Journal; the security assessment keeps the Security Baseline's References.
 5. **Clean output:** remove every `Instruction to be removed` line and every `{{ }}` placeholder. Write `Unknown (Q-ID)` for missing facts. Cite sources as plain text by ID, title, section and revision. Do not insert hyperlinks.
 
 ## Modes
@@ -34,6 +34,7 @@ Every output follows the Ingka structure built into its template:
 | Review | Use the relevant template as a checklist. Return findings, questions and proposed corrections separately, without modifying any project artifact. Use step 11 for design review; a focused review is not a package pass. |
 | Resume | Load the register, catalogue and current revisions before asking anything. Check answers, review evidence and approvals against changes. Resume the first affected or unfinished action in scope. Never reuse publishing consent. |
 | Full workflow | Follow 01-12, reusing valid work. Pause dependent work at choices and gates. Record justified non-applicability; never skip a review or approval gate. |
+| Quick | An informal Solution HLD workshop that follows the Ingka Solution Architecture Design checklist, for when full documentation isn't needed, as the Ingka HLD template (DIW) allows. Ask at most five discovery questions before the first sketch. Produce one short document from the [HLD lite template](assets/hld-lite-template.md): the checklist answers, a first-sketch System Context or Landscape view with a legend, key trade-offs, up to three ADR drafts in the correct Ingka format, open questions, and Conclusions & Recommendations with what to revisit. Add the [security](assets/security-lite-template.md) or [review](assets/review-lite-template.md) lite templates only when asked. Label every output **Exploratory – not for delivery**. To move to delivery, switch to Full workflow, which reuses the Quick output as evidence; all gates and publishing rules still apply. |
 
 ## Routes
 
@@ -45,7 +46,7 @@ Every output follows the Ingka structure built into its template:
 | 04 | Check technical feasibility | Assess constraints and disputed flows | Verdict, option flows and experiment briefs | [Feasibility](references/04-technical-feasibility.md) | [Assessment](assets/feasibility-template.md) |
 | 05 | Evaluate technology or reuse | Apply hard constraints and compare viable options | Recommendation and separate choice record | [Technology](references/05-technology-evaluation.md) | [Evaluation](assets/technology-evaluation-template.md) |
 | 06 | Design the solution, HLD or target topology | Map boundaries, data flows and deployment | To-be C4 levels 1-2 and HLD | [Solution architecture](references/06-solution-architecture.md) | [HLD](assets/hld-template.md) |
-| 07 | Record or revisit a technical decision | Explain alternatives and affected elements | ADR and before/after links | [Decisions](references/07-architecture-decisions.md) | [ADR](assets/adr-template.md) |
+| 07 | Record or revisit a technical decision | Choose the Ingka ADR format by approval body; explain alternatives and affected elements | ADR and before/after links | [Decisions](references/07-architecture-decisions.md) | [EA ADR](assets/adr-template.md) or [Solution ADR](assets/solution-adr-template.md) |
 | 08 | Detail an LLD, component, sequence, activity or state diagram | Specify behavior and recovery | C4 levels 3-4 as justified and interaction views | [Detailed design](references/08-detailed-design.md) | [LLD](assets/lld-template.md) |
 | 09 | Specify an API, event, ER diagram, schema or data dictionary | Reconcile exchanges, ownership and persistence | Scoped contracts, data models and lineage | [Contracts](references/09-api-data-contracts.md) | [Contract](assets/api-data-contracts-template.md), [Schema](assets/database-schema-template.md), [Dictionary](assets/data-dictionary-template.md) |
 | 10 | Review security and compliance controls | Locate protections on sensitive flows | Control gaps and remediation | [Controls](references/10-security-compliance-review.md) | [Control matrix](assets/security-compliance-template.md) |
@@ -65,4 +66,4 @@ For a single diagram, route by what it describes: current behavior to 02, target
 
 - Use [the senior review procedure](references/11-architecture-validation.md) twice: on the HLD and significant ADRs **before 08**, and on the integrated package **at 11**. If independence is unavailable, label the self-review and keep independent review pending. Do not plan without the user's explicit approval of the reviewed revision.
 - Maintain the shared traceability table. Return affected IDs, revisions, semantic changes, check evidence, gaps and `Ready`, `Conditional` or `Blocked` with reasons. Never finalize the dependent design, mark it Ready or generate its plan with blocking questions or required checks outstanding. Leave the next action in the project output. For a focused request, **stop there**.
-- Local work needs no Confluence access. For **every** Confluence create or update, including a direct push, retry or child page, reload this skill and follow [Confluence publishing](references/confluence-publishing.md). If either is unavailable, do not write. Diagram creation, rendering, review and design approval never authorize publication or attachment upload.
+- Local work needs no Confluence access. For **every** Confluence create or update, including a direct push, retry or child page, reload this skill and follow [Confluence publishing](references/confluence-publishing.md). If either is unavailable, do not write. Diagram creation, rendering, review and design approval never authorize publication or attachment upload. Attachments are uploaded only through the [Diagram attachments](references/confluence-publishing.md#diagram-attachments) procedure, with per-file consent in the same preview.

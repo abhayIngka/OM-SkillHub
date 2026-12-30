@@ -1,18 +1,8 @@
 # {{yyyymmdd-hhmm}} {{Architecture Topic subject}} - Technical Feasibility
 
-> *Instruction to be removed: Use the Ingka Architecture Topic structure to resolve whether a blocking capability or approach is technically possible. The verdict is Feasible (all known hard constraints can be met), Conditional (named uncertainties could change the outcome) or Blocked (no supported path meets a hard constraint). Feasibility never authorises planning. Completion check: the verdict follows from evidence, options stay distinct from target views, and each decisive uncertainty has a bounded experiment or an explicit blocker.*
+> *Instruction to be removed: Ingka Architecture Topic, basic (EARCH 118583326); rules and completion check in [04 Technical feasibility](../references/04-technical-feasibility.md).*
 
-| Field | Value |
-|---|---|
-| Status | {{Draft, Reviewed or Stale}} |
-| Version | {{assessment revision}} |
-| Owner | {{responsible for resolution, or Unknown}} |
-| Reference | {{Jira key or source ID}} |
-| Sources | {{requirements, constraints, dependency evidence and revisions}} |
-| Verdict | {{Feasible, Conditional or Blocked}}, because {{decisive evidence and scope}} |
-| Assumptions | {{unverified dependency claims and Q-IDs}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Next action | {{next feasibility check}} |
+> *Instruction to be removed: Copy the [document control](_common/document-control.md) block. Add **Verdict**: [Feasible, Conditional or Blocked](../references/definitions.md#review-and-readiness), with the decisive evidence and scope.*
 
 ## 1. Introduction
 
@@ -35,11 +25,9 @@
 
 ### 4.1 Constraint Assessment
 
-> *Instruction to be removed: Show calculations where relevant, for example peak requests per second multiplied by calls per request, including retries, compared with a sourced quota.*
-
 | Requirement / NFR | Hard limit or dependency | Available capability and evidence | Fit | Delivery impact | Mitigation and residual risk |
 |---|---|---|---|---|---|
-| {{ID}} | {{quota, network, skill, licensing, budget or migration limit and source}} | {{observed value or calculation with units}} | {{Supported, Uncertain or Failed}} | {{blocked work or sequencing}} | {{option and remaining exposure}} |
+| {{ID}} | {{quota, network, skill, licensing, budget or migration limit, with source}} | {{observed value or calculation with units}} | {{Supported, Uncertain or Failed}} | {{blocked work or sequencing}} | {{option and remaining exposure}} |
 
 ### 4.2 Option Views
 
@@ -53,6 +41,12 @@
 |---|---|---|---|---|---|
 | {{testable claim}} | {{confirmed maximum duration, or Q-ID}} | {{load, observation point and procedure}} | {{metric, sourced threshold, unit and window}} | {{reject, narrow or gather evidence}} | {{actual evidence, or Not run}} |
 
+### 4.4 Spike Results
+
+| Hypothesis | Method | Result | Evidence | Decision |
+|---|---|---|---|---|
+| {{experiment hypothesis}} | {{what was run, where}} | {{pass, fail or inconclusive with measured values}} | {{log, report or test reference}} | {{verdict effect and next step}} |
+
 ## 5. Findings and Recommendations
 
 - **Findings:** {{strengths and limits of each option}}.
@@ -61,21 +55,12 @@
 
 ## 6. Open Issues
 
-> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+> *Instruction to be removed: Copy the [Open Issues block](_common/open-issues.md) here in full.*
 
 ## 7. People Involved in Resolution
 
-| Role | Name, role and organisation |
-|---|---|
-| Responsible for resolution | {{name, or Unknown}} |
-| Other people involved | {{architects, engineers and specialists}} |
+> *Instruction to be removed: Copy the basic variant of the [People Involved in Resolution block](_common/people-involved.md) here in full.*
 
 ## 8. Revision History
 
-| Date | Version | Description | Review and approval | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{significant change and reason}} | {{reviewer, outcome and disposition, or pending}} | {{name or agent}} |
+> *Instruction to be removed: Copy the default variant of the [Revision History block](_common/revision-history.md) here in full.*

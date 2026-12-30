@@ -1,19 +1,8 @@
 # API and Data Contract - {{interface name and version}}
 
-> *Instruction to be removed: Specify one exchange boundary. For Web and Event APIs, complete sections 1-5 and 8-9. For data shared through a data product (Data Access API), also complete the Ingka data contract sections 6-7 and the data contract YAML. Provide a machine-readable schema: OpenAPI for Web APIs, AsyncAPI for Event APIs, Ingka data contract YAML for Data Access APIs. Never adopt example values. Completion check: the schema resolves, examples and errors match it, lineage agrees with the data model, repeated operations have defined outcomes and both sides can check compatibility and migration.*
+> *Instruction to be removed: One exchange boundary. Web and Event APIs: sections 1-5 and 8-12; Data Access APIs (data products) also sections 6-7 and the Ingka data contract YAML (DAtaarch 718806092). Rules and completion check in [09 Contracts](../references/09-api-data-contracts.md).*
 
-| Field | Value |
-|---|---|
-| Status | {{Draft, Reviewed or Stale}} |
-| Version | {{document version; wire or schema version}} |
-| Owner | {{producing team, or Unknown}} |
-| Reference | {{Jira key or source ID}} |
-| Sources | {{requirement IDs, ADRs, previous contract and consumer evidence with revisions}} |
-| Approved date | {{YYYY-MM-DD and authority, or pending}} |
-| Reviewed by | {{reviewer, or pending}} |
-| Assumptions | {{unverified transport or compatibility claims and Q-IDs}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Next action | {{next check or decision}} |
+> *Instruction to be removed: Copy the [document control](_common/document-control.md) block; Version holds the document version and the wire or schema version. Add **Approved date** (date and authority, or pending) and **Reviewed by** (reviewer, or pending).*
 
 ## 1. Background and Usage
 
@@ -128,21 +117,12 @@ roles: []               # {{role, access, approvers}}
 
 ## 10. Open Issues
 
-> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+> *Instruction to be removed: Copy the [Open Issues block](_common/open-issues.md) here in full.*
 
 ## 11. Contributors
 
-| Role | Name, role and organisation |
-|---|---|
-| Created by | {{name, or agent}} |
-| Contributors | {{producer and consumer representatives}} |
+> *Instruction to be removed: Copy the [Contributors block](_common/contributors.md) here in full.*
 
 ## 12. Change History
 
-| Date | Version | Description | Review and approval | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{significant change and compatibility impact}} | {{reviewer, compatibility findings and disposition, or pending}} | {{name or agent}} |
+> *Instruction to be removed: Copy the data contract variant of the [Revision History block](_common/revision-history.md) here in full.*

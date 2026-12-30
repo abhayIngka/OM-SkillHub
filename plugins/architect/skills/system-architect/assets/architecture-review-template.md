@@ -1,18 +1,8 @@
 # Architecture Review - {{scope and design revision}}
 
-> *Instruction to be removed: Record one review gate: early (HLD and significant ADRs, before detailed design), integrated (the exact design package) or focused. The reviewer must not have authored the material; a self-review stays labelled and leaves the verdict Pending. Do not edit reviewed artefacts; return proposed corrections. Apply the Ingka Solution Architecture Design Policy (EA-Policy-SADP) rules that fit the scope. Completion check: both passes, walkthroughs, independence, findings and verdict are reproducible; missing verification, blocking questions, stale approvals and open Critical or Major findings stay visible.*
+> *Instruction to be removed: One review gate record (early, integrated or focused) against EA-Policy-SADP and the Solution Architecture Design checklist; rules and completion check in [11 Architecture validation](../references/11-architecture-validation.md).*
 
-| Field | Value |
-|---|---|
-| Status | {{Draft, Reviewed or Stale}} |
-| Version | {{review record revision}} |
-| Reviewer | {{independent senior architect and independence evidence, or Self-review - independent review pending}} |
-| Gate | {{early, integrated or focused; boundaries and exclusions}} |
-| Reference | {{Jira key or source ID}} |
-| Sources | {{PRD and acceptance criteria, constraints, trace table, register, catalogue and prior findings with revisions}} |
-| Question for reviewer | {{what this gate must establish, without suggesting a verdict}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Next action | {{next correction, review or user decision}} |
+> *Instruction to be removed: Copy the [document control](_common/document-control.md) block. Rename Owner to **Reviewer**: independent senior architect and independence evidence, or `Self-review - independent review pending`. Add **Gate** (early, integrated or focused, with boundaries) and **Question for reviewer** (what the gate must establish, without suggesting a verdict).*
 
 ## 1. Review Packet
 
@@ -27,33 +17,44 @@
 | Rule ID | Rule | Applicable | Evidence | Result | Finding ID |
 |---|---|---|---|---|---|
 | EA-RULE-SADP-BUREQ | Design is driven by structured business need and requirements | {{Yes or No}} | {{section and revision}} | {{result}} | {{ID or none}} |
-| EA-RULE-SADP-DPREQ | Digital Product scope and ambitions are understood | {{Yes or No}} | {{section and revision}} | {{result}} | {{ID or none}} |
-| EA-RULE-SADP-BUSCA | Design aligns with enterprise business capabilities | {{Yes or No}} | {{section and revision}} | {{result}} | {{ID or none}} |
-| EA-SADP-EAPRI | Relevant EA principles, technology and data, are followed | {{Yes or No}} | {{section and revision}} | {{result}} | {{ID or none}} |
-| EA-RULE-SADP-EABLU | Gaps and design goals in relevant architecture blueprints are addressed | {{Yes or No}} | {{section and revision}} | {{result}} | {{ID or none}} |
-| EA-RULE-SADP-ADRA | Enterprise-level ADRs are referenced and followed | {{Yes or No}} | {{section and revision}} | {{result}} | {{ID or none}} |
-| EA-RULE-SADP-DAIF | Data & AI Foundation and data product approach are followed | {{Yes or No}} | {{section and revision}} | {{result}} | {{ID or none}} |
-| EA-RULE-SADP-LOGVI | A logical architecture view aligns with the AALM | {{Yes or No}} | {{section and revision}} | {{result}} | {{ID or none}} |
-| EA-RULE-SADP-OFSYS | System capability dependency views use official SMC systems | {{Yes or No}} | {{section and revision}} | {{result}} | {{ID or none}} |
-| EA-RULE-SADP-SINT | Individual integrations and integration scenarios are documented | {{Yes or No}} | {{section and revision}} | {{result}} | {{ID or none}} |
-| EA-RULE-SADP-IPAPI | API classification and integration patterns use Ingka terminology | {{Yes or No}} | {{section and revision}} | {{result}} | {{ID or none}} |
-| EA-RULE-SADP-SERVI | Application and technical services are described | {{Yes or No}} | {{section and revision}} | {{result}} | {{ID or none}} |
+| EA-RULE-SADP-DPREQ | Digital Product scope and ambitions are understood | | | | |
+| EA-RULE-SADP-BUSCA | Design aligns with enterprise business capabilities | | | | |
+| EA-SADP-EAPRI | Relevant EA principles, technology and data, are followed | | | | |
+| EA-RULE-SADP-EABLU | Gaps and design goals in relevant architecture blueprints are addressed | | | | |
+| EA-RULE-SADP-ADRA | Enterprise-level ADRs are referenced and followed | | | | |
+| EA-RULE-SADP-DAIF | Data & AI Foundation and data product approach are followed | | | | |
+| EA-RULE-SADP-LOGVI | A logical architecture view aligns with the AALM | | | | |
+| EA-RULE-SADP-OFSYS | System capability dependency views use official SMC systems | | | | |
+| EA-RULE-SADP-SINT | Individual integrations and integration scenarios are documented | | | | |
+| EA-RULE-SADP-IPAPI | API classification and integration patterns use Ingka terminology | | | | |
+| EA-RULE-SADP-SERVI | Application and technical services are described | | | | |
 
 ## 3. Requirements Coverage (Pass 1)
 
-| Requirement/NFR | Question or decision | ADR | Diagram ID and revision | Component | API/event | Entity or schema | Verification | Gap |
-|---|---|---|---|---|---|---|---|---|
-| {{source ID and acceptance criterion}} | {{Q-ID or sourced choice}} | {{ADR and revision}} | {{view and element}} | {{responsible boundary}} | {{versioned exchange}} | {{dictionary and schema version}} | {{test, expected outcome and evidence}} | {{conflict or omission}} |
+> *Instruction to be removed: Walk every FR, NFR and acceptance condition through the project trace table ([definition](../references/definitions.md#evidence-and-identity)). List only rows with a finding or proposed correction.*
+
+- **Project trace table reviewed:** {{location and revision}}.
+- **Affected trace rows:** {{requirement/NFR ID, omission, contradiction or unsupported element, and finding ID}}.
 
 **Coverage result:** {{unmapped requirements, unsupported scope and gaps, or evidence of coverage}}.
 
 ## 4. Design Quality (Pass 2)
 
-> *Instruction to be removed: Reconcile diagrams, decisions, LLD, contracts, deployment and controls. Challenge complexity, coupling, ownership, NFR feasibility, security, failure recovery and migration safety.*
+> *Instruction to be removed: Reconcile diagrams, decisions, LLD, contracts, deployment and controls. The named rows are mandatory; add rows for other complexity, coupling or NFR questions. Run the High checks of the [NFR area checklist](../references/nfr-area-checklist.md).*
 
 | Check | Artefacts compared | Outcome and evidence | Finding ID |
 |---|---|---|---|
-| {{quality question}} | {{sections and revisions}} | {{Consistent, Conflicting or Unknown, with basis}} | {{ID or none}} |
+| Simpler alternative: was a simpler design considered, and why was it rejected? | {{sections and revisions}} | {{Consistent, Conflicting or Unknown, with basis}} | {{ID or none}} |
+| Retries and duplicate execution: are retries bounded and repeated operations idempotent or reconciled? | | | |
+| Migration, co-existence and rollback: what is the "co-existence architecture"? Need for data migration? Ability to run side-by-side in same market? Rollback limits? | | | |
+| Data ownership: what categories of Data need to be managed/persisted within Software Systems, and who owns and may write each? | | | |
+| Observability: does each critical dependency have an SLI, SLO, alert and dashboard? | | | |
+| Security boundaries: are identities and controls placed at every trust crossing of sensitive data? | | | |
+| Make vs Buy: will existing Software Systems and Digital Products be used as base for development? If not, what are the assumptions on Make vs Buy? | | | |
+| Global and market support: will the same software be able to support global market needs? | | | |
+| Runtime location: where will runtime components need to be located to support needed response time, availability and scalability requirements? | | | |
+| ADR consistency: do the ADRs pass the [consistency checks](../references/07-architecture-decisions.md#content-rules)? | | | |
+| {{other quality question}} | | | |
 
 | Walkthrough | View IDs, revisions and steps | Contract, entity and state | Expected result vs evidence | Finding / recheck |
 |---|---|---|---|---|
@@ -66,12 +67,14 @@
 
 ## 5. Final Validation Checklist
 
-- [ ] {{Significant solution design decisions are documented}}
-- [ ] {{C4 System Context and Container views exist and pass their checks}}
-- [ ] {{Open issues and risks are documented}}
-- [ ] {{The outcome has been communicated to and agreed with the relevant stakeholders}}
+- [ ] Have significant solution design decisions been documented?
+- [ ] Does documentation cover standard C4 diagrams on System Context and Container/Subsystem level?
+- [ ] Have open issues and risks been documented?
+- [ ] Have Solution Architecture Design outcome been communicated and anchored with relevant stakeholders?
 
 ## 6. Findings
+
+> *Instruction to be removed: With no findings, write `No findings for <scope and revisions>` instead of the table. A re-review covers only the sections changed since the reviewed revision and their dependencies.*
 
 | Finding ID | Severity | Artefact and section | Evidence | Impact | Correction | Recheck |
 |---|---|---|---|---|---|---|
@@ -103,16 +106,17 @@
 - **Design readiness:** {{Ready, Conditional or Blocked; reason and next gate}}.
 - **Publishing permission:** {{not requested, or a separate page-specific record; never inferred}}.
 
+```text
+VERDICT: {{Pass | Changes required | Pending}}
+BLOCKING: {{count of open Critical and Major findings}}
+UNVERIFIED: {{claims not checked, or none}}
+REVIEWED_AT: {{YYYY-MM-DD}} / {{artefact IDs and versions}}
+```
+
 ## 9. Open Issues
 
-> *Instruction to be removed: List only Q-IDs from the project register that affect this review. Do not create a second register.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+> *Instruction to be removed: Copy the [Open Issues block](_common/open-issues.md) here in full.*
 
 ## 10. Revision History
 
-| Date | Version | Description | Review and approval | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{review round, revisions and corrections}} | {{independent rechecks and dispositions, or pending}} | {{name or agent}} |
+> *Instruction to be removed: Copy the default variant of the [Revision History block](_common/revision-history.md) here in full.*

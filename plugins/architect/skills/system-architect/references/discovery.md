@@ -21,7 +21,7 @@ Trace both directions through questions, requirements, diagrams, ADRs, contracts
 
 ## 3. Ask and record
 
-Use one project register, not a copy per stage. Record each gap, its affected artifacts and exactly what it blocks. Reuse stable IDs such as `Q-001` and cross-link decisions, not just conversation summaries.
+Use one project register, not a copy per stage. Record each gap, its affected artifacts and exactly what it blocks. Reuse stable IDs such as `Q-001` and cross-link decisions, not just conversation summaries. Add one row per question, not per appearance of the same gap; priority does not decide whether a question blocks work. **Register completion check:** every gap is linked to its consequences, duplicate questions reuse IDs, answers have current sources and no Open or Deferred blocker is treated as resolved.
 
 | Status | Use | Next action |
 |---|---|---|

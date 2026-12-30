@@ -1,19 +1,8 @@
 # Low Level Design - {{component or interaction}}
 
-> *Instruction to be removed: Follow the Ingka Low Level Design structure. The LLD stores technology-specific detail for technical people working hands-on with the system and always refers to the HLD. Store secrets in vaults and record only their reference. Start only after the early independent review passes. Completion check: success and partial-failure sequences agree with the component, activity and state views and the contracts, every partial effect has a recovery path and every invariant has a check.*
+> *Instruction to be removed: Ingka Low Level Design (IIARCH 942588388); rules and completion check in [08 Detailed design](../references/08-detailed-design.md).*
 
-| Field | Value |
-|---|---|
-| Status | {{Draft, Reviewed or Stale}} |
-| Version | {{design revision}} |
-| Owner | {{responsible engineer or architect, or Unknown}} |
-| Reference to High Level Design | {{HLD title and exact revision}} |
-| Sources | {{significant ADRs, NFRs, contracts and exact revisions}} |
-| Early review | {{independent pass record and matching revisions, or pending}} |
-| Publication date | {{YYYY-MM-DD, or not published}} |
-| Assumptions | {{unverified dependency guarantees and Q-IDs}} |
-| Last updated | {{YYYY-MM-DD}} |
-| Next action | {{remaining contract or validation step}} |
+> *Instruction to be removed: Copy the [document control](_common/document-control.md) block. Rename Reference to **Reference to High Level Design** (HLD title and exact revision); Status follows the [LLD publishing status](../references/confluence-publishing.md#ingka-page-conventions), for example `Work in Progress (Reviewed)`. Add **Early review** (independent pass record and revisions, or pending) and **Publication date** (YYYY-MM-DD, or not published).*
 
 ## 1. Introduction
 
@@ -65,47 +54,67 @@
 
 ## 4. Infrastructure
 
-{{Runtime, environments, network and scaling configuration, with HLD deployment reference.}}
+> *Instruction to be removed: Sections 4-8 answer the IIARCH perspective questions, one row per question; cite the HLD view or evidence, or write Unknown (Q-ID).*
+
+| Aspect | Design and configuration | HLD reference or evidence |
+|---|---|---|
+| Geography: where the system operates | {{regions and zones}} | {{HLD deployment view ID, or Q-ID}} |
+| Network: firewalls and caching | | |
+| Resources and environments | | |
+| Size and scaling | | |
+| Infrastructure as code location | | |
 
 ## 5. Data
 
-{{Store configuration, schema and migration references.}}
+| Entity | Owner | Operated on by (on behalf of) | Storage | Retention | PII class | Backup and restore | Audit proof |
+|---|---|---|---|---|---|---|---|
+| {{entity and schema version}} | {{owning system or team}} | {{systems and users}} | {{store and location}} | {{period and basis}} | {{class, or none}} | {{RPO, RTO and restore test}} | {{how responsible handling is shown to auditors}} |
 
 ## 6. Development
 
-{{Local setup, test isolation from production data and promotion of changes between environments.}}
+| Aspect | Design and configuration | Evidence |
+|---|---|---|
+| Repository or module | {{confirmed or Proposed path}} | {{source}} |
+| Isolation from production data | | |
+| Promotion between environments | | |
+| Build | | |
+| Test strategy | | |
+| Feature flags | | |
 
 ## 7. Operation
 
-{{Monitoring, alerting, support handling, incident recovery and data-quality checks.}}
+| Aspect | Design and configuration | Evidence |
+|---|---|---|
+| Incident recovery | {{runbook and recovery steps}} | {{source}} |
+| User-request support | | |
+| Detection of service degradation | | |
+| Detection of data-quality degradation | | |
+| Alerts and on-call | | |
+| Deployment strategy and rollback | | |
 
 ## 8. Security
 
-{{Application-to-application and user authentication and authorisation, and protected configuration references. Never include secret values.}}
+| Aspect | Design and configuration | Evidence |
+|---|---|---|
+| Application-to-application access | {{identity and permission}} | {{source}} |
+| User authentication and authorisation | | |
+| Static and dynamic protection | | |
+| Secrets | {{vault reference per secret; never the value}} | |
 
 ## 9. References
 
-| # | Item | Description | Reference and revision | Remark |
+| # | Item | Description | Link | Remark |
 |---|---|---|---|---|
-| {{1}} | {{document, repository path or configuration}} | {{what it covers}} | {{ID, path and revision}} | {{note}} |
+| {{1}} | {{document, repository path or configuration}} | {{what it covers}} | {{plain-text ID, path and revision}} | {{note}} |
 
 ## 10. Open Issues
 
-> *Instruction to be removed: List only Q-IDs from the project register that affect this document. Do not create a second register.*
-
-| Topic ID | Subject | Description and impact | Blocks | Resp | Status | Prio |
-|---|---|---|---|---|---|---|
-| {{Q-ID}} | {{short title}} | {{what is unknown and what it changes}} | {{section, check or gate}} | {{responsible for resolution, or Unknown}} | {{Open, Deferred or Answered}} | {{High, Medium or Low}} |
+> *Instruction to be removed: Copy the [Open Issues block](_common/open-issues.md) here in full.*
 
 ## 11. Contributors
 
-| Role | Name, role and organisation |
-|---|---|
-| Responsible | {{engineer or architect, or Unknown}} |
-| Contributors | {{engineers and specialists consulted}} |
+> *Instruction to be removed: Copy the [Contributors block](_common/contributors.md) here in full.*
 
 ## 12. Revision History
 
-| Date | Version | Description | Review and approval | Updated by |
-|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{revision}} | {{significant change; changed messages, states and views; stale dependencies}} | {{reviewer, finding and recheck, or pending}} | {{name or agent}} |
+> *Instruction to be removed: Copy the default variant of the [Revision History block](_common/revision-history.md) here in full.*
